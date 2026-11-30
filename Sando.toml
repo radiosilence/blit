@@ -31,8 +31,10 @@ entries = ["/{locale}/", "/{locale}/cv", "/favicon.ico", "/robots.txt", "/cv.pdf
 name = "tailwind"
 build = "tailwindcss --input crates/blit/styles/app.css --output {assets}/style.css --minify"
 # Under `sdo dev`, Tailwind rebuilds the stylesheet itself when a template uses a
-# new class, and sdo republishes it without restarting the app.
+# new class or the stylesheet's source changes, and sdo republishes it without
+# restarting the app: the source is Tailwind's (`on`), not the app's.
 watch = "tailwindcss --input crates/blit/styles/app.css --output {assets}/style.css --watch"
+on = ["crates/blit/styles/**"]
 
 [i18n]
 source = "en-GB"
