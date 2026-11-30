@@ -36,8 +36,7 @@ build script derives each locale's endonym, place and direction from ICU4X, and
 
 ## Stack
 
-- [just](https://just.systems) runs the recipes, and
-  [watchexec](https://watchexec.github.io) reruns the build on change for `just dev`
+- [just](https://just.systems) runs the recipes
 - [Askama](https://askama.rs) renders `crates/blit/templates/`, bound to a struct at
   compile time — a field a template names but the struct lacks fails `cargo build`
 - [askama_gettext](https://github.com/radiosilence/askama-gettext) handles the messages: `__`/`__p`/`__n` in the template,
@@ -46,8 +45,7 @@ build script derives each locale's endonym, place and direction from ICU4X, and
 - [Typst](https://typst.app), as a library, typesets the CV into both `/cv` and
   `/cv.pdf`
 - Everything the build needs is pinned in [mise](https://mise.jdx.dev): rust, just,
-  sdo, watchexec, tailwind, gh. [nano-web](https://github.com/radiosilence/nano-web) serves
-  `dist/` for `just dev` and is yours to install
+  sdo, tailwind, gh
 
 The build is a Rust binary. Tailwind is the only JavaScript left in it — its
 compiler is TypeScript, and Oxide is only the scanner — so it arrives as a
@@ -77,7 +75,7 @@ before their own hash is taken. `favicon.ico` and `robots.txt` keep their names.
 ```bash
 just serve   # sdo serve: renders each page on request at http://127.0.0.1:3000
 just build   # sdo build: crawls the server into dist/, which production serves
-just dev     # rebuilds dist/ on change and serves it with nano-web, as production does
+just dev     # sdo dev: every change shown in the open page at http://127.0.0.1:3000
 ```
 
 The server listens where sdo says (`SANDO_ADDR`), reads the published assets from

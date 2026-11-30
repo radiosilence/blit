@@ -4,8 +4,6 @@
 # clean runner does not.
 rust = { version = "latest", components = "rustfmt,clippy" }
 just = "latest"
-# Rebuilds on change for `just dev`.
-watchexec = "latest"
 # Tailwind is the one part of the build that is still JavaScript — its compiler is
 # TypeScript, and Oxide is only the scanner — so it arrives as a pinned tool rather
 # than as a package manifest and a node_modules tree. Pinned exactly, with its
