@@ -4,8 +4,6 @@
 # clean runner does not.
 rust = { version = "latest", components = "rustfmt,clippy" }
 just = "latest"
-# Rebuilds on change for `just dev`.
-watchexec = "latest"
 # Tailwind is the one part of the build that is still JavaScript — its compiler is
 # TypeScript, and Oxide is only the scanner — so it arrives as a pinned tool rather
 # than as a package manifest and a node_modules tree. Pinned exactly, with its
@@ -18,7 +16,7 @@ watchexec = "latest"
 # sdo builds the site (`just build`): the release binary, at the release
 # Cargo.toml pins the sando library to, so the toolchain and the library cannot
 # disagree. Our own tool, so mise's wait before installing a new release is off.
-"github:radiosilence/sando" = { version = "0.1.0", minimum_release_age = "0" }
+"github:radiosilence/sando" = { version = "0.2.0", minimum_release_age = "0" }
 # Used by the deploy recipe; pinned here so CI gets them from the same place as a laptop.
 gh = "latest"
 # Installs the pre-commit hook in lefthook.yml (`just hooks`).

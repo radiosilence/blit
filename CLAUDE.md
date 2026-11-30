@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 just serve        # sdo serve: the server, rendering each page on request, on :3000
-just dev          # Rebuild dist/ on change, serve it on :3000 with nano-web
+just dev          # sdo dev: every change shown in the open page, on :3000
 just build        # sdo build: Tailwind, the hashed assets, then the crawl into dist/
 just check        # clippy, rustfmt, tests, actionlint and the changelog
 just ci           # Everything CI checks: check, audit, then build
@@ -45,9 +45,7 @@ receives HTML, CSS and a font, nothing else.
   both, branching on `target()`, with fonts from `fonts/` (all under `crates/blit`). The PDF is PDF/UA-1,
   and any Typst warning from either compile fails the build. Unhashed URL, because
   it gets pasted into application forms
-- **Toolchain**: mise (`mise.toml`) — rust, just, watchexec, tailwind, gh. nano-web
-  is not pinned there: it serves `dist/` for `just dev`, and nothing the build does needs a
-  server
+- **Toolchain**: mise (`mise.toml`) — rust, just, sdo, tailwind, gh
 - **Deployment**: container image → k3s on a Hetzner VPS, behind Traefik terminating
   Let's Encrypt over DNS-01. Cloudflare serves DNS only, no proxy or tunnel. The
   cluster and this deployment are one Pulumi program in

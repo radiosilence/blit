@@ -26,30 +26,13 @@ serve: _plugins
 _plugins:
     @test -L node_modules || ln -sfn "$(mise where npm:@tailwindcss/typography)/node_modules" node_modules
 
-# nano-web is the server the image runs, so dev resolves URLs exactly as production
-# does; --dev drops the year-long caching it serves with, so a rebuild is picked up.
-# It is not in mise.toml, which pins what the build needs, and nothing in
-# `just build` or CI touches a server.
-[doc("Rebuild on change, serve on :3000")]
-dev:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    if ! command -v nano-web >/dev/null; then
-        echo "nano-web is not on PATH. It serves dist/ for \`just dev\` and is not part of" >&2
-        echo "the build toolchain, so it is not pinned in mise.toml." >&2
-        echo "https://github.com/radiosilence/nano-web" >&2
-        exit 1
-    fi
-    trap 'kill $(jobs -p) 2>/dev/null' EXIT
-    nano-web serve {{ dist }} --port 3000 --dev &
-    # Catalogues are written through a .tmp beside them, which is not a change.
-    watchexec --watch crates --ignore '*.tmp' -- just dev-build
-
-# Kept out of `build` because extraction writes to the catalogues, and a CI build that
-# mutates its own input leaves a dirty tree. The watch loop sees the catalogues it
-# writes, and settles because an unchanged catalogue is not rewritten.
-[doc("Sync catalogues then build; dev only, since it writes to the catalogues")]
-dev-build: i18n-sync build
+# sdo dev runs the app behind a proxy and brings each change into the open page in
+# place: a template's text at once, then the rebuilt app; a CV edit by restarting the
+# app, which typesets it at startup; the stylesheet as Tailwind's watch mode rewrites
+# it. `sdo dev --addr` sets where it listens.
+[doc("Develop: every change shown in the open page, on 127.0.0.1:3000")]
+dev: _plugins
+    sdo dev
 
 # Remove generated output
 clean:
