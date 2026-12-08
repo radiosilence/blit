@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-#MISE description="Check Cargo.lock against the RustSec advisory database"
-#
-# Fetches the advisory database, so it is kept out of `check`, which works offline.
-# Ignores live in deny.toml, where the CI job and the weekly run both read them.
-set -euo pipefail
-cargo deny check advisories
