@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Lint with clippy"
+set -euo pipefail
+cargo clippy --workspace --all-targets -- -D warnings

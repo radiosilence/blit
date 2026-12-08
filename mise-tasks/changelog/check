@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#MISE description="Check the changelog fragments, and CHANGELOG.md where the last commit writes it"
+#
+# A pull request adds fragments without regenerating CHANGELOG.md, so usually only
+# the fragments and the numbered sections are checked. A commit that does write it,
+# as cutting a numbered section does, must write exactly what the fragments make.
+# HEAD^1 is the base branch on a pull request's merge commit and the previous
+# commit on main, so CI checks out two commits.
+set -euo pipefail
+mise-tasks/changelog/test
+if git rev-parse -q --verify HEAD^1 >/dev/null && ! git diff --quiet HEAD^1 HEAD -- CHANGELOG.md; then
+    mise-tasks/changelog/_default --check
+else
+    mise-tasks/changelog/_default --lint
+fi

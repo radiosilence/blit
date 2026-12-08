@@ -5,17 +5,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Development Commands
 
 ```bash
-just serve        # sdo serve: the server, rendering each page on request, on :3000
-just dev          # Rebuild dist/ on change, serve it on :3000 with nano-web
-just build        # sdo build: Tailwind, the hashed assets, then the crawl into dist/
-just check        # clippy, rustfmt, tests, actionlint and the changelog
-just ci           # Everything CI checks: check, audit, then build
-just i18n-sync    # Extract messages from the templates into every catalogue
-just docker-build # Build the site, then the container image (PUSH=true to push)
-just clean        # Drop dist/ and target/
+mise run serve        # sdo serve: the server, rendering each page on request, on :3000
+mise run dev          # Rebuild dist/ on change, serve it on :3000 with nano-web
+mise run build        # sdo build: Tailwind, the hashed assets, then the crawl into dist/
+mise run check        # clippy, rustfmt, tests, actionlint and the changelog
+mise run ci           # Everything CI checks: check, audit, then build
+mise run i18n-sync    # Extract messages from the templates into every catalogue
+mise run docker:build # Build the site, then the container image (PUSH=true to push)
+mise run clean        # Drop dist/ and target/
 ```
 
-`just --list` is authoritative; prefer it over this list going stale.
+`mise tasks` is authoritative; prefer it over this list going stale.
 
 ## Architecture Overview
 
@@ -46,7 +46,7 @@ receives HTML, CSS and a font, nothing else.
   and any Typst warning from either compile fails the build. Unhashed URL, because
   it gets pasted into application forms
 - **Toolchain**: mise (`mise.toml`) — rust, just, watchexec, tailwind, gh. nano-web
-  is not pinned there: it serves `dist/` for `just dev`, and nothing the build does needs a
+  is not pinned there: it serves `dist/` for `mise run dev`, and nothing the build does needs a
   server
 - **Deployment**: container image → k3s on a Hetzner VPS, behind Traefik terminating
   Let's Encrypt over DNS-01. Cloudflare serves DNS only, no proxy or tunnel. The
@@ -99,13 +99,13 @@ Key decisions:
 - sdo is pinned in `mise.toml` to the sando release `Cargo.toml` pins the library
   to; move both together.
 - Tailwind is the only JavaScript left — its compiler is TypeScript, and Oxide is
-  only the scanner. It arrives as a mise tool; `just build` links its typography
+  only the scanner. It arrives as a mise tool; `mise run build` links its typography
   plugin into place so `@plugin` resolves without a `package.json`.
 - Pages are written as directory indexes (`dist/cv/index.html`) because nano-web
   resolves `/cv` to `/cv/`. Don't put extensions on internal links.
 - Adding a page means `templates/pages/<name>.html`, a module in `src/pages/` with its
   struct and `render`, and a `Route` in `src/routes.rs`.
-- `dist/` sits at the workspace root beside `Sando.toml`, where the justfile, the
+- `dist/` sits at the workspace root beside `Sando.toml`, where mise-tasks/, the
   Dockerfile and CI expect it; the app reads the published assets from
   `SANDO_ASSETS` and everything else from the crate at run time.
 - The server follows §7 and §8: the perimeter (catch-panic, 2 MiB body limit, 30 s

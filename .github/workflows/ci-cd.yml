@@ -32,6 +32,11 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # A task runs with the tools its job installed, never installing the rest
+  # of mise.toml on the way.
+  MISE_TASK_RUN_AUTO_INSTALL: "false"
+
 jobs:
   # ── CI ──────────────────────────────────────────────────────────────────
 
@@ -92,18 +97,18 @@ jobs:
             relevant=$(printf '%s\n' "$files" | awk '!/\.md$/ || /^crates\/blit\/content\//')
             # What cargo compiles, Askama's templates included, what its tests
             # load and typeset, and the recipes and toolchain that check it.
-            touches '^crates/blit/(src|templates|content|fonts|locales|assets|Cargo\.toml)|^crates/blit/build\.rs$|^Sando\.toml$|^Cargo\.(toml|lock)$|^justfile$|^mise\.toml$|^\.github/' || rust=false
+            touches '^crates/blit/(src|templates|content|fonts|locales|assets|Cargo\.toml)|^crates/blit/build\.rs$|^Sando\.toml$|^Cargo\.(toml|lock)$|^mise-tasks/|^mise\.toml$|^\.github/' || rust=false
             # What the advisory audit reads, and the recipe and tool that run it.
             # Advisories that land without a change are caught by audit.yml.
-            touches '^Cargo\.(toml|lock)$|^crates/[^/]+/Cargo\.toml$|^deny\.toml$|^justfile$|^mise\.toml$|^\.github/' || deps=false
-            # Everything `just build` reads to write dist/.
-            touches '^crates/|^Sando\.toml$|^Cargo\.(toml|lock)$|^justfile$|^mise\.toml$|^\.github/' || site=false
+            touches '^Cargo\.(toml|lock)$|^crates/[^/]+/Cargo\.toml$|^deny\.toml$|^mise-tasks/|^mise\.toml$|^\.github/' || deps=false
+            # Everything `mise run build` reads to write dist/.
+            touches '^crates/|^Sando\.toml$|^Cargo\.(toml|lock)$|^mise-tasks/|^mise\.toml$|^\.github/' || site=false
             # The image is dist/ on nano-web. A pull request builds it only when
             # the recipe changed (the Dockerfile, or the recipes and tools that
             # run it), since the site job already proves dist/ builds; main
             # whenever dist/ did, since CD ships it.
             if [ "$EVENT" = "pull_request" ] || [ "$site" = false ]; then
-              touches '^Dockerfile$|^justfile$|^mise\.toml$|^\.github/' || docker=false
+              touches '^Dockerfile$|^mise-tasks/|^mise\.toml$|^\.github/' || docker=false
             fi
             # The image is built from dist/, so building it builds the site.
             if [ "$docker" = true ]; then
@@ -137,7 +142,7 @@ jobs:
           shared-key: check
           save-if: ${{ github.ref == 'refs/heads/main' }}
           cache-on-failure: true
-      - run: just lint fmt-check test
+      - run: mise run lint fmt-check test
       # Advisory until the templates are formatted; it becomes blocking then.
       - run: askama-analyzer fmt --check crates/blit/templates
         continue-on-error: true
@@ -165,8 +170,8 @@ jobs:
           fetch-depth: 2
       - uses: jdx/mise-action@9e7f7633ff6f6d6048a9418a68d48f288f50eb14 # v4.2.3
         with:
-          install_args: just
-      - run: just changelog-check
+          install: false
+      - run: mise run changelog:check
 
   # The site, built once with the release profile. Generating it is a check in
   # its own right: an asset referenced by hand or a catalogue whose plural
@@ -185,7 +190,7 @@ jobs:
           shared-key: build
           save-if: ${{ github.ref == 'refs/heads/main' }}
           cache-on-failure: true
-      - run: just build
+      - run: mise run build
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: dist
@@ -224,7 +229,7 @@ jobs:
           path: dist
       - uses: jdx/mise-action@9e7f7633ff6f6d6048a9418a68d48f288f50eb14 # v4.2.3
         with:
-          install_args: just
+          install: false
       - uses: docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c # v4.2.0
       # Keyed on the ref rather than the event, so a manual run on a branch
       # builds without publishing.
@@ -239,7 +244,7 @@ jobs:
       - run: >-
           SHA=${{ github.sha }}
           PUSH=${{ github.ref == 'refs/heads/main' }}
-          just docker-image
+          mise run docker:image
 
   # Workflow syntax, expressions and the shell in `run` steps (the image bundles
   # shellcheck). Runs for every change: it takes seconds.
@@ -299,7 +304,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: jdx/mise-action@9e7f7633ff6f6d6048a9418a68d48f288f50eb14 # v4.2.3
         with:
-          install_args: just gh
+          install_args: gh
       # No buildx builder: `imagetools create` talks to the registry alone.
       - uses: docker/login-action@abd2ef45e78c5afb21d64d4ca52ee8550d9572c7 # v4.5.1
         with:
@@ -308,7 +313,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: SHA=${{ github.sha }} just docker-promote
+        run: SHA=${{ github.sha }} mise run docker:promote
 
   update-deployment:
     name: Update deployment
@@ -326,7 +331,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: jdx/mise-action@9e7f7633ff6f6d6048a9418a68d48f288f50eb14 # v4.2.3
         with:
-          install_args: just gh
+          install_args: gh
       # No git identity and no credential helper: this triggers a workflow, it
       # does not commit. DEPLOYMENT_PAT needs `actions: write` on the deployment
       # repository.
@@ -338,4 +343,4 @@ jobs:
             echo "::notice::DEPLOYMENT_PAT is not set; the deployment picks the image up at its next scheduled sweep"
             exit 0
           fi
-          just deploy-update
+          mise run deploy-update

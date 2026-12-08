@@ -37,7 +37,7 @@ build script derives each locale's endonym, place and direction from ICU4X, and
 ## Stack
 
 - [just](https://just.systems) runs the recipes, and
-  [watchexec](https://watchexec.github.io) reruns the build on change for `just dev`
+  [watchexec](https://watchexec.github.io) reruns the build on change for `mise run dev`
 - [Askama](https://askama.rs) renders `crates/blit/templates/`, bound to a struct at
   compile time — a field a template names but the struct lacks fails `cargo build`
 - [askama_gettext](https://github.com/radiosilence/askama-gettext) handles the messages: `__`/`__p`/`__n` in the template,
@@ -47,7 +47,7 @@ build script derives each locale's endonym, place and direction from ICU4X, and
   `/cv.pdf`
 - Everything the build needs is pinned in [mise](https://mise.jdx.dev): rust, just,
   sdo, watchexec, tailwind, gh. [nano-web](https://github.com/radiosilence/nano-web) serves
-  `dist/` for `just dev` and is yours to install
+  `dist/` for `mise run dev` and is yours to install
 
 The build is a Rust binary. Tailwind is the only JavaScript left in it — its
 compiler is TypeScript, and Oxide is only the scanner — so it arrives as a
@@ -75,9 +75,9 @@ before their own hash is taken. `favicon.ico` and `robots.txt` keep their names.
 `/cv.pdf` is not an asset: the app renders it and serves it at that name.
 
 ```bash
-just serve   # sdo serve: renders each page on request at http://127.0.0.1:3000
-just build   # sdo build: crawls the server into dist/, which production serves
-just dev     # rebuilds dist/ on change and serves it with nano-web, as production does
+mise run serve   # sdo serve: renders each page on request at http://127.0.0.1:3000
+mise run build   # sdo build: crawls the server into dist/, which production serves
+mise run dev     # rebuilds dist/ on change and serves it with nano-web, as production does
 ```
 
 The server listens where sdo says (`SANDO_ADDR`), reads the published assets from
@@ -145,14 +145,14 @@ while the site selects them another. So the expression is parsed and evaluated
 against CLDR for every count up to a thousand, and the build names the smallest one
 they differ on.
 
-Adding a locale is a line in `[i18n].locales` in `Sando.toml` and `just i18n-sync`, which
+Adding a locale is a line in `[i18n].locales` in `Sando.toml` and `mise run i18n-sync`, which
 writes the catalogue. The build fails while a listed locale has no catalogue, or a
 catalogue's locale is not listed. The `Plural-Forms` header it needs is found rather than looked up:
 known gettext expressions are offered to CLDR one at a time and the first it confirms
 is kept, so what's written has been checked against the same source that decides
 which form renders. A language none of them fits is an error rather than a guess.
 
-`just i18n-sync` extracts from the templates into every catalogue and reports what's
+`mise run i18n-sync` extracts from the templates into every catalogue and reports what's
 outstanding. Extraction walks Askama's own AST, so it recognises no template syntax
 of its own and can't drift from what Askama accepts. Translations, translator
 comments, flags and header metadata all survive a round trip.
@@ -163,7 +163,7 @@ changed the translation moves across and is flagged `fuzzy` — reworded English
 the same message with a new id, and the alternative is asking 36 languages for a
 string they already have. What finds nowhere to go is deleted. Both are named in the
 output, because between them they're everything extraction does to a translator's
-work and `just dev` runs it on every save.
+work and `mise run dev` runs it on every save.
 
 Which leaves `fuzzy` meaning only what a translator meant by it, so `[i18n].fuzzy` in
 `Sando.toml` decides what to do with one. This site skips them, as `msgfmt`
@@ -200,19 +200,19 @@ The source locale is served at `/` and `/cv`; every other locale is prefixed
 
 | Command             | Notes                                              |
 | ------------------- | -------------------------------------------------- |
-| `just dev`          | Rebuild on change, serve on :3000                  |
-| `just build`        | `sdo build`: the site into `dist/`                 |
-| `just check`        | Clippy, rustfmt, tests, actionlint, changelog      |
-| `just ci`           | Everything CI checks: `check`, `audit`, `build`    |
-| `just docker-build` | Build the site, then the container image           |
-| `just i18n-sync`    | Sync locale catalogues against the source          |
-| `just clean`        | Drop `dist/` and `target/`                         |
+| `mise run dev`          | Rebuild on change, serve on :3000                  |
+| `mise run build`        | `sdo build`: the site into `dist/`                 |
+| `mise run check`        | Clippy, rustfmt, tests, actionlint, changelog      |
+| `mise run ci`           | Everything CI checks: `check`, `audit`, `build`    |
+| `mise run docker:build` | Build the site, then the container image           |
+| `mise run i18n-sync`    | Sync locale catalogues against the source          |
+| `mise run clean`        | Drop `dist/` and `target/`                         |
 
-`just --list` shows the rest.
+`mise tasks` shows the rest.
 
 ## The CV
 
-`crates/blit/content/cv.typ` is the whole CV. Edit it and `just build` writes both `/cv` and
+`crates/blit/content/cv.typ` is the whole CV. Edit it and `mise run build` writes both `/cv` and
 `/cv.pdf` from it. `crates/blit/src/cv.rs` compiles it twice in-process: as pages for a
 tagged PDF/UA-1 document in one column, so an applicant tracking system reads it in
 order, and as HTML whose `<body>` becomes the page's article. One source means the
@@ -252,7 +252,7 @@ sits behind `target()`, so the paged preview needs no HTML feature enabled.
 ## Adding things
 
 A **string**: write it in a template as `__("the english text")`, then run
-`just i18n-sync`. A **page**: add `templates/pages/<name>.html` extending
+`mise run i18n-sync`. A **page**: add `templates/pages/<name>.html` extending
 `layout.html`, a module in `src/pages/` holding its `#[derive(Template)]` struct
 (a `page: Page` field, `Deref` to it, and whatever else its template uses) with a
 `render` function, and a `Route` naming it in `src/routes.rs`. An **asset**: drop it
@@ -269,7 +269,7 @@ up.
 
 The published tag is a manifest list for `linux/amd64` and `linux/arm64`, built in one
 pass — the image is a `COPY` onto a base that already covers both, so there is nothing
-to emulate. A local `just docker-build` loads the host's architecture only, since
+to emulate. A local `mise run docker:build` loads the host's architecture only, since
 `--load` takes a single image rather than a list.
 
 GitHub Actions supplies the environment — a checkout, the mise toolchain, registry
@@ -277,12 +277,12 @@ credentials and a build cache — and decides what runs. Each step is a just
 recipe, so the same pipeline runs on a laptop:
 
 ```bash
-just lint fmt-check test               # what the Rust job runs
-just changelog-check                   # what the Changelog job runs
-just build                             # what the Site job runs
-just docker-image                      # what the Container image job builds from dist/
-just docker-promote                    # what CD tags once Checks has passed
-just deploy-update                     # asks prod to pick the build up
+mise run lint fmt-check test               # what the Rust job runs
+mise run changelog:check                   # what the Changelog job runs
+mise run build                             # what the Site job runs
+mise run docker:image                      # what the Container image job builds from dist/
+mise run docker:promote                    # what CD tags once Checks has passed
+mise run deploy-update                     # asks prod to pick the build up
 ```
 
 Anything a runner has and a laptop doesn't arrives as environment rather than as
@@ -299,10 +299,10 @@ commit whose run passed) and sets one flag per domain:
 
 | Domain   | Paths | Job |
 | -------- | ----- | --- |
-| `rust`   | in `crates/blit/`, the `src/`, `templates/`, `content/`, `fonts/`, `locales/`, `assets/` and `Cargo.toml`, which the server tests load; `Cargo.*`, `justfile`, `mise.toml` | Rust |
+| `rust`   | in `crates/blit/`, the `src/`, `templates/`, `content/`, `fonts/`, `locales/`, `assets/` and `Cargo.toml`, which the server tests load; `Cargo.*`, `mise-tasks/`, `mise.toml` | Rust |
 | `site`   | the above and the rest of `crates/` | Site |
-| `docker` | `Dockerfile`, `justfile`, `mise.toml` on a pull request; on main, also anything in `site` | Container image |
-| `deps`   | `Cargo.*`, `crates/*/Cargo.toml`, `deny.toml`, `justfile`, `mise.toml` | Audit |
+| `docker` | `Dockerfile`, `mise-tasks/`, `mise.toml` on a pull request; on main, also anything in `site` | Container image |
+| `deps`   | `Cargo.*`, `crates/*/Cargo.toml`, `deny.toml`, `mise-tasks/`, `mise.toml` | Audit |
 
 Markdown outside `crates/blit/content/` is documentation and counts for nothing; a change under
 `.github/` and a manual run count for everything. A job whose domain is untouched is
@@ -312,7 +312,7 @@ add a domain, add an output and a `touches` line to `changes`, gate the job on i
 `if:`, and add the job to `Checks`'s `needs`.
 
 Advisories are published against code that has not changed, so `audit.yml`, which
-`ci-cd.yml` calls for `deps`, also runs `just audit` against main weekly. Its ignores
+`ci-cd.yml` calls for `deps`, also runs `mise run audit` against main weekly. Its ignores
 are in `deny.toml`.
 
 On main the container job pushes `ghcr.io/radiosilence/blit:<full sha>` alongside the
