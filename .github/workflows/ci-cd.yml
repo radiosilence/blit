@@ -91,24 +91,28 @@ jobs:
             fi
           fi
           touches() { grep -qE "$1" <<< "$relevant"; }
+          # A workflow change counts for every job on main, and on a pull request
+          # only for the workflow lint: a full run for every CI edit buys nothing
+          # main's own run does not catch.
+          github='|^\.github/'; [ "${{ github.event_name }}" != pull_request ] || github=
           if [ -n "$base" ] && [ "$EVENT" != "workflow_dispatch" ] && files=$(git diff --name-only --no-renames "$base" HEAD); then
             echo "changes since $(git rev-parse --short "$base"):"
             printf '%s\n' "$files" | sed 's/^/  /'
             relevant=$(printf '%s\n' "$files" | awk '!/\.md$/ || /^crates\/blit\/content\//')
             # What cargo compiles, Askama's templates included, what its tests
             # load and typeset, and the recipes and toolchain that check it.
-            touches '^crates/blit/(src|templates|content|fonts|locales|assets|Cargo\.toml)|^crates/blit/build\.rs$|^Sando\.toml$|^Cargo\.(toml|lock)$|^mise-tasks/|^mise\.toml$|^\.github/' || rust=false
+            touches '^crates/blit/(src|templates|content|fonts|locales|assets|Cargo\.toml)|^crates/blit/build\.rs$|^Sando\.toml$|^Cargo\.(toml|lock)$|^mise-tasks/|^mise\.toml$'"$github" || rust=false
             # What the advisory audit reads, and the recipe and tool that run it.
             # Advisories that land without a change are caught by audit.yml.
-            touches '^Cargo\.(toml|lock)$|^crates/[^/]+/Cargo\.toml$|^deny\.toml$|^mise-tasks/|^mise\.toml$|^\.github/' || deps=false
+            touches '^Cargo\.(toml|lock)$|^crates/[^/]+/Cargo\.toml$|^deny\.toml$|^mise-tasks/|^mise\.toml$'"$github" || deps=false
             # Everything `mise run build` reads to write dist/.
-            touches '^crates/|^Sando\.toml$|^Cargo\.(toml|lock)$|^mise-tasks/|^mise\.toml$|^\.github/' || site=false
+            touches '^crates/|^Sando\.toml$|^Cargo\.(toml|lock)$|^mise-tasks/|^mise\.toml$'"$github" || site=false
             # The image is dist/ on nano-web. A pull request builds it only when
             # the recipe changed (the Dockerfile, or the recipes and tools that
             # run it), since the site job already proves dist/ builds; main
             # whenever dist/ did, since CD ships it.
             if [ "$EVENT" = "pull_request" ] || [ "$site" = false ]; then
-              touches '^Dockerfile$|^mise-tasks/|^mise\.toml$|^\.github/' || docker=false
+              touches '^Dockerfile$|^mise-tasks/|^mise\.toml$'"$github" || docker=false
             fi
             # The image is built from dist/, so building it builds the site.
             if [ "$docker" = true ]; then
