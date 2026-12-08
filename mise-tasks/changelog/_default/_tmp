@@ -205,7 +205,7 @@ def main():
         return
     if args.check:
         if not changelog.exists() or changelog.read_text(encoding="utf-8") != text:
-            sys.exit("changelog: CHANGELOG.md is not what changelog.d/ makes; run mise-tasks/changelog/_default/_default")
+            sys.exit("changelog: CHANGELOG.md is not what changelog.d/ makes; run mise-tasks/changelog/_default")
         return
     if not changelog.exists() or changelog.read_text(encoding="utf-8") != text:
         changelog.write_text(text, encoding="utf-8")

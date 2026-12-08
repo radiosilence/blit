@@ -3,7 +3,7 @@
 #MISE hide=true
 """Tests for changelog.py, against fixtures in a temporary directory.
 
-    mise-tasks/changelog/_default/test
+    mise-tasks/changelog/test
 """
 
 import shutil
