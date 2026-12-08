@@ -1,0 +1,1 @@
+- **Cargo dependencies updated.** `cargo update` moves 13 crate(s) to their newest releases: `askama_gettext`, `block-buffer`, `fontconfig-parser`, `getrandom`, `hayro-cmap`, `hyper`, `memchr`, `pic-scale`, `r-efi`, `serde_json`, `signal-hook-registry`, `sync_wrapper`.
