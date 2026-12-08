@@ -7,9 +7,8 @@
 # HEAD^1 is the base branch on a pull request's merge commit and the previous
 # commit on main, so CI checks out two commits.
 set -euo pipefail
-mise-tasks/changelog/test
 if git rev-parse -q --verify HEAD^1 >/dev/null && ! git diff --quiet HEAD^1 HEAD -- CHANGELOG.md; then
-    mise-tasks/changelog/_default --check
+    mise run changelog --check
 else
-    mise-tasks/changelog/_default --lint
+    mise run changelog --lint
 fi
