@@ -38,3 +38,10 @@ shellcheck = "0.11.0"
 DIST = "dist"
 IMAGE = "ghcr.io/radiosilence/blit"
 PLATFORMS = "linux/amd64,linux/arm64"
+
+# Shared with radiosilence's other repositories, from radiosilence/repo-tools at
+# a pinned commit.
+[tasks.changelog]
+file = "https://raw.githubusercontent.com/radiosilence/repo-tools/27fd27f74bee275ab43a87316dcc5c34855fe5c4/tasks/changelog"
+[tasks.unreleased]
+file = "https://raw.githubusercontent.com/radiosilence/repo-tools/27fd27f74bee275ab43a87316dcc5c34855fe5c4/tasks/unreleased"
