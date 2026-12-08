@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+#MISE description="Rebuild on change, serve on :3000"
+#MISE extends="vars"
+#
+# nano-web is the server the image runs, so dev resolves URLs exactly as production
+# does; --dev drops the year-long caching it serves with, so a rebuild is picked up.
+# It is not in mise.toml, which pins what the build needs, and nothing in
+# `mise run build` or CI touches a server.
+set -euo pipefail
+if ! command -v nano-web >/dev/null; then
+    echo "nano-web is not on PATH. It serves dist/ for \`mise run dev\` and is not part of" >&2
+    echo "the build toolchain, so it is not pinned in mise.toml." >&2
+    echo "https://github.com/radiosilence/nano-web" >&2
+    exit 1
+fi
+trap 'kill $(jobs -p) 2>/dev/null' EXIT
+nano-web serve ${DIST} --port 3000 --dev &
+# Catalogues are written through a .tmp beside them, which is not a change.
+watchexec --watch crates --ignore '*.tmp' -- mise run dev:build

@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+#MISE description="Tag the pushed IMAGE:<sha> as sha-<short>, and as latest unless latest is newer"
+#MISE extends="vars"
+#
+# sha-<short> is what the deployment pins. A retag copies no layers, so what ships
+# is byte for byte what was built and checked.
+#
+# Runs finish out of order, so `latest` moves only forward: not onto a commit behind
+# the one it holds now, read from its revision label. A missing tag, a tag without
+# the label, or a labelled commit that history no longer leads to (gone, or
+# diverged after a force-push) moves it. Any other failure is retried, then fails
+# the recipe: moving on a guess can put `latest` behind.
+set -euo pipefail
+image=${IMAGE}
+sha=${SHA:-$(git rev-parse HEAD)}
+tag=sha-${sha:0:7}
+tmp=$(mktemp -d)
+attempt() {
+    for n in 1 2 3; do
+        "$@" && return 0
+        sleep $((n * 10))
+    done
+    return 1
+}
+read_tag() {
+    if docker buildx imagetools inspect "$image:latest" --format '{{{{json .Image}}' > "$tmp/tag.json" 2> "$tmp/tag.err"; then
+        held=$(jq -r '[.. | objects | .config.Labels?["org.opencontainers.image.revision"]? // empty][0] // empty' "$tmp/tag.json")
+    elif grep -qF "$image:latest: not found" "$tmp/tag.err"; then
+        held=
+    else
+        cat "$tmp/tag.err" >&2
+        return 1
+    fi
+}
+compare() {
+    if gh api "repos/${image#ghcr.io/}/compare/$held...$sha" --jq .status > "$tmp/compare.out" 2> "$tmp/compare.err"; then
+        status=$(cat "$tmp/compare.out")
+    elif grep -q 'HTTP 404' "$tmp/compare.err"; then
+        status=gone
+    else
+        cat "$tmp/compare.err" >&2
+        return 1
+    fi
+}
+attempt read_tag || { echo "cannot read $image:latest" >&2; exit 1; }
+tags=(--tag "$image:$tag" --tag "$image:latest")
+if [ -n "$held" ] && [ "$held" != "$sha" ]; then
+    attempt compare || { echo "cannot compare $held with $sha" >&2; exit 1; }
+    case "$status" in
+        ahead) ;;
+        gone|diverged) echo "latest holds $held, which history no longer leads to ($status); moving it" ;;
+        *)
+            echo "latest holds $held, which $tag does not descend from ($status); leaving it"
+            tags=(--tag "$image:$tag")
+            ;;
+    esac
+fi
+docker buildx imagetools create "${tags[@]}" "$image:$sha"

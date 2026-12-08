@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Sync catalogues then build; dev only, since it writes to the catalogues"
+#MISE depends=["i18n-sync"]
+#
+# Kept out of `build` because extraction writes to the catalogues, and a CI build that
+# mutates its own input leaves a dirty tree. The watch loop sees the catalogues it
+# writes, and settles because an unchanged catalogue is not rewritten.
+set -euo pipefail
+mise run build

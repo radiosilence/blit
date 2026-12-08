@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+#MISE description="Build the container image from an existing dist/. PUSH=true pushes it."
+#MISE extends="vars"
+#
+# dist/ is the whole build context, so CI builds the site in one job and the image
+# from its artefact in another. It pushes IMAGE:<full sha>, which nothing deploys;
+# docker-promote adds the tags the deployment reads once the commit has passed.
+#
+# SHA defaults to HEAD. CI supplies it, because on a pull_request the checked-out
+# HEAD is a merge commit that nothing downstream knows about. CACHE_FROM and
+# CACHE_TO point buildx at a shared cache; unset, it uses the local one. PUSH is
+# compared as a string because GitHub expressions render booleans as "true"/"false".
+#
+# --platform only applies to a push: a manifest list is a registry object, and
+# --load has nowhere to put one, so a local build takes the host's architecture,
+# which is the only one you could run anyway.
+set -euo pipefail
+sha=${SHA:-$(git rev-parse HEAD)}
+args=(
+    --file Dockerfile
+    --tag "${IMAGE}:$sha"
+    --label "org.opencontainers.image.revision=$sha"
+    --label "org.opencontainers.image.created=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    --label "org.opencontainers.image.version=sha-${sha:0:7}"
+)
+if [ -n "${CACHE_FROM:-}" ]; then args+=(--cache-from "$CACHE_FROM"); fi
+if [ -n "${CACHE_TO:-}" ]; then args+=(--cache-to "$CACHE_TO"); fi
+if [ "${PUSH:-}" = true ]; then
+    args+=(--platform ${PLATFORMS} --push)
+else
+    args+=(--load)
+fi
+docker buildx build ${DIST} "${args[@]}"
