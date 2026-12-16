@@ -42,11 +42,11 @@ PLATFORMS = "linux/amd64,linux/arm64"
 experimental = true
 
 # Tasks shared by radiosilence's repositories, from repo-tools' main, and those of a
-# site on sando (`dev`, `serve`, `build`), from sando's; this repository's own come
+# site on sando (`dev`, `serve`, `build`), from the release Cargo.toml asks for; this repository's own come
 # after, so one of the same name wins.
 [task_config]
 includes = [
     "git::https://github.com/radiosilence/repo-tools.git//tasks?ref=main",
-    "git::https://github.com/radiosilence/sando.git//tasks?ref=main",
+    "git::https://github.com/radiosilence/sando.git//tasks?ref=v0.5.1",
     "mise-tasks",
 ]

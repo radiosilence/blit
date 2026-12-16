@@ -95,7 +95,8 @@ Key decisions:
   `[[steps]]` entry writing `{assets}/style.css`, sdo's staging directory, so the
   rewrite has a fixed input.
 - `mise.toml` installs the latest sdo, and `Cargo.toml` takes the sando library from
-  crates.io; when sando has a new minor release, move the library to it.
+  crates.io; when sando has a new release, move the library and the
+  tasks' tag in `mise.toml` to it together.
 - Tailwind is the only JavaScript left — its compiler is TypeScript, and Oxide is
   only the scanner. It arrives as a mise tool; the `plugins` step in `Sando.toml` links
   its typography plugin into place so `@plugin` resolves without a `package.json`.
