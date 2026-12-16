@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Remove generated output"
+#MISE extends="vars"
+set -euo pipefail
+rm -rf ${DIST} target

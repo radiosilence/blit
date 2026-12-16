@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Extract messages from the templates into every catalogue"
+set -euo pipefail
+cargo run --quiet --bin blit-i18n

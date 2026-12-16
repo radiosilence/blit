@@ -1,0 +1,1 @@
+- **The logo is an inline SVG.** Three paths, measured from the PNG and matching it to within anti-aliasing, filled with `currentColor` so the stylesheet colours it; the PNG stays for the favicons and `og:image`.

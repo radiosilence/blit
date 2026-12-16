@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Ask the jaritanet deployment to pick up the newest build"
+#
+# This says a build exists; what a version is, where the pin lives and how to write
+# it belong to the deployment. Its updater resolves this branch's head to the tag
+# docker-promote wrote and moves the pin from there. GH_TOKEN needs `actions: write`
+# on the deployment repository.
+set -euo pipefail
+gh workflow run update-apps.yml --repo radiosilence/jaritanet
+echo "asked radiosilence/jaritanet to update; it resolves this branch's head itself"

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Format the Rust with rustfmt and the site's templates with askama-analyzer"
+set -euo pipefail
+cargo fmt --all
+askama-analyzer fmt crates/blit/templates

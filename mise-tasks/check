@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Lint, formatting, tests, the workflows and the changelog"
+#MISE depends=["lint"]
+set -euo pipefail
+mise run fmt:check
+mise run test
+mise run changelog:check
+actionlint

@@ -11,7 +11,7 @@ msgstr ""
 msgid "change language"
 msgstr "تغيير اللغة"
 
-#: templates/pages/index.html:11
+#: templates/pages/index.html:13
 msgid "github"
 msgstr "github"
 
@@ -37,7 +37,11 @@ msgstr "مهندس فول ستاك كبير"
 msgid "cv-2026.08"
 msgstr "السيرة الذاتية-٢٠٢٥.٠١"
 
-#: templates/pages/cv.html:21
+#: templates/pages/cv.html:20
 msgid "download as pdf"
 msgstr "تنزيل كملف PDF"
+
+#: templates/pages/index.html:11
+msgid "portfolio"
+msgstr "معرض الأعمال"
 

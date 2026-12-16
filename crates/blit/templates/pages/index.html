@@ -1,12 +1,13 @@
 {% extends "layout.html" %}
 {% block content %}
-  {%- let logo = asset("logo.png") %}
   <section class="m-12 flex flex-col items-center space-y-4 text-center">
-    <img src="{{ logo }}" alt="blit.cc logo" width="256" height="256" class="mt-12 mb-8" />
+    <div class="text-brand mt-12 mb-8 size-64">{% include "logo.svg" %}</div>
     <h1>{{ __("james cleveland") }}</h1>
     <p class="text-sm">{{ __("senior full stack engineer") }}</p>
     <p>
       <a href="{{ urls.cv }}">{{ __("cv-2026.08") }}</a>
+      /
+      <a href="https://radiosilence.dev">{{ __("portfolio") }}</a>
       /
       <a href="https://github.com/radiosilence" target="_blank" rel="noopener">{{ __("github") }}</a>
     </p>

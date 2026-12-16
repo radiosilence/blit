@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Tailwind resolves `@plugin \"@tailwindcss/typography\"` through node_modules beside the stylesheet"
+#MISE hide=true
+#
+# Tailwind resolves `@plugin "@tailwindcss/typography"` through node_modules beside
+# the stylesheet, and the plugin is a mise tool rather than a project dependency.
+# A symlink lets the stylesheet keep saying what it means without a package.json.
+set -euo pipefail
+test -L node_modules || ln -sfn "$(mise where npm:@tailwindcss/typography)/node_modules" node_modules

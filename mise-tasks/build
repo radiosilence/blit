@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Prerender: crawl the app from / and write every response to dist/"
+#MISE depends=["plugins"]
+#
+# sdo runs Tailwind (a step in Sando.toml), publishes the assets at hashed names,
+# builds the app in release mode and crawls it from / and [prerender].entries.
+set -euo pipefail
+sdo build

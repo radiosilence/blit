@@ -1,4 +1,4 @@
-# `just audit` checks the lockfile against the RustSec advisory database. Only
+# `mise run audit` checks the lockfile against the RustSec advisory database. Only
 # advisories are checked; licences and bans are not policies this site has.
 #
 # The CI job and the weekly scheduled run both read this file, so an ignore added

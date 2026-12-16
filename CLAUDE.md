@@ -5,17 +5,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Development Commands
 
 ```bash
-just serve        # sdo serve: the server, rendering each page on request, on :3000
-just dev          # sdo dev: every change shown in the open page, on :3000
-just build        # sdo build: Tailwind, the hashed assets, then the crawl into dist/
-just check        # clippy, rustfmt, tests, actionlint and the changelog
-just ci           # Everything CI checks: check, audit, then build
-just i18n-sync    # Extract messages from the templates into every catalogue
-just docker-build # Build the site, then the container image (PUSH=true to push)
-just clean        # Drop dist/ and target/
+mise run serve        # sdo serve: the server, rendering each page on request, on :3000
+mise run dev          # sdo dev: every change shown in the open page, on :3000
+mise run build        # sdo build: Tailwind, the hashed assets, then the crawl into dist/
+mise run check        # clippy, rustfmt, tests, actionlint and the changelog
+mise run ci           # Everything CI checks: check, audit, then build
+mise run i18n-sync    # Extract messages from the templates into every catalogue
+mise run docker:build # Build the site, then the container image (PUSH=true to push)
+mise run clean        # Drop dist/ and target/
 ```
 
-`just --list` is authoritative; prefer it over this list going stale.
+`mise tasks` is authoritative; prefer it over this list going stale.
 
 ## Architecture Overview
 
@@ -45,7 +45,7 @@ receives HTML, CSS and a font, nothing else.
   both, branching on `target()`, with fonts from `fonts/` (all under `crates/blit`). The PDF is PDF/UA-1,
   and any Typst warning from either compile fails the build. Unhashed URL, because
   it gets pasted into application forms
-- **Toolchain**: mise (`mise.toml`) — rust, just, sdo, tailwind, gh
+- **Toolchain**: mise (`mise.toml`) — rust, sdo, tailwind, gh
 - **Deployment**: container image → k3s on a Hetzner VPS, behind Traefik terminating
   Let's Encrypt over DNS-01. Cloudflare serves DNS only, no proxy or tunnel. The
   cluster and this deployment are one Pulumi program in
@@ -94,16 +94,16 @@ Key decisions:
   their references are rewritten before their own hash is taken. Tailwind is a
   `[[steps]]` entry writing `{assets}/style.css`, sdo's staging directory, so the
   rewrite has a fixed input.
-- sdo is pinned in `mise.toml` to the sando release `Cargo.toml` pins the library
-  to; move both together.
+- `mise.toml` installs the latest sdo, and `Cargo.toml` takes the sando library from
+  crates.io; when sando has a new minor release, move the library to it.
 - Tailwind is the only JavaScript left — its compiler is TypeScript, and Oxide is
-  only the scanner. It arrives as a mise tool; `just build` links its typography
+  only the scanner. It arrives as a mise tool; `mise run build` links its typography
   plugin into place so `@plugin` resolves without a `package.json`.
 - Pages are written as directory indexes (`dist/cv/index.html`) because nano-web
   resolves `/cv` to `/cv/`. Don't put extensions on internal links.
 - Adding a page means `templates/pages/<name>.html`, a module in `src/pages/` with its
   struct and `render`, and a `Route` in `src/routes.rs`.
-- `dist/` sits at the workspace root beside `Sando.toml`, where the justfile, the
+- `dist/` sits at the workspace root beside `Sando.toml`, where mise-tasks/, the
   Dockerfile and CI expect it; the app reads the published assets from
   `SANDO_ASSETS` and everything else from the crate at run time.
 - The server follows §7 and §8: the perimeter (catch-panic, 2 MiB body limit, 30 s

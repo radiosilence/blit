@@ -14,6 +14,11 @@ on:
 permissions:
   contents: read
 
+env:
+  # A task runs with the tools its job installed, never installing the rest
+  # of mise.toml on the way.
+  MISE_TASK_RUN_AUTO_INSTALL: "false"
+
 jobs:
   audit:
     name: Audit
@@ -25,5 +30,5 @@ jobs:
         # rust as well: cargo-deny reads the lockfile through `cargo metadata`,
         # which should be the cargo mise.toml installs rather than the runner's.
         with:
-          install_args: just rust cargo-deny
-      - run: just audit
+          install_args: rust cargo-deny
+      - run: mise run audit

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Build the site, then its container image"
+#MISE depends=["build"]
+#
+# Build the site, then its container image. PUSH=true pushes it.
+set -euo pipefail
+mise run docker:image

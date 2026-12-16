@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Everything CI verifies: checks, the advisory audit, then a full build"
+#MISE depends=["check"]
+set -euo pipefail
+mise run audit
+mise run build

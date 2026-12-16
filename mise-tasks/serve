@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Serve the app, rendering each page on request, on 127.0.0.1:3000"
+#MISE depends=["plugins"]
+#
+# `sdo serve --addr` sets where it listens; RUST_LOG how much it says.
+set -euo pipefail
+sdo serve
