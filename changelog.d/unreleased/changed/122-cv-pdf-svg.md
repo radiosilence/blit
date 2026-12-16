@@ -1,0 +1,1 @@
+- **The CV PDF draws the logo as a vector.** `cv.typ` reads the same `logo.svg` the pages include and fills it with the brand red, so it stays sharp at any zoom or print size.
