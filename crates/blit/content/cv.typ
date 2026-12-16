@@ -119,7 +119,7 @@ quality. I think the key is to become as exceptional at using AI to
 solve problems, as we were with characters on a screen and our raw brains, but retain the
 love and curiosity for the low-level mechanisms that underpin it all.
 
-I'm the person people come to when something needs doing properly.
+I'm the person people come to when something needs doing properly and with love.
 
 = Selected Work
 
