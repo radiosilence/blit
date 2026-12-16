@@ -195,7 +195,7 @@
   body
 }
 
-#let cv(name: none, role: none, email: none, github: none, location: none, keywords: (), body) = {
+#let cv(name: none, role: none, email: none, github: none, portfolio: none, location: none, keywords: (), body) = {
   // Keyword lists are comma-separated, so "AWS (CDK, Lambda)" becomes "AWS",
   // "CDK", "Lambda" rather than splitting mid-entry.
   let keywords = keywords
@@ -210,6 +210,8 @@
 
   let contact = {
     [*e-mail:* #link("mailto:" + email, email)]
+    linebreak()
+    [*portfolio:* #link("https://" + portfolio, portfolio)]
     linebreak()
     [*github:* #link("https://github.com/" + github, "@" + github)]
     linebreak()

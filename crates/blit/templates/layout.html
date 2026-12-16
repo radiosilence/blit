@@ -59,14 +59,21 @@
   </head>
 
   <body>
-    {# The kit's bar by its class: its component always leads with a wordmark. #}
-    <header class="topbar static justify-end border-b-0 print:hidden">
-      {{
-          kit::Button::quiet(locale)
-              .opens("locale-dialog")
-              .class("normal-case")
-              .attr("title", change_language)
-      }}
+    {#
+      The kit's bar by its class, since its component always leads with a wordmark:
+      no rule, in the page's column, scrolling away with it.
+    #}
+    <header class="topbar static mx-auto w-full max-w-5xl border-b-0 px-5 sm:px-10 print:hidden">
+      {% block home %}{% endblock %}
+      <nav class="-me-2 ms-auto flex flex-wrap justify-end sm:gap-x-2">
+        {% block links %}{% endblock %}
+        {{
+            kit::Button::quiet(locale)
+                .opens("locale-dialog")
+                .class("normal-case")
+                .attr("title", change_language)
+        }}
+      </nav>
     </header>
 
     <main class="mx-auto w-full max-w-5xl px-5 sm:px-10">{% block content %}{% endblock %}</main>
