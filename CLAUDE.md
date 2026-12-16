@@ -97,8 +97,10 @@ Key decisions:
 - `mise.toml` installs the latest sdo, and `Cargo.toml` takes the sando library from
   crates.io; when sando has a new minor release, move the library to it.
 - Tailwind is the only JavaScript left — its compiler is TypeScript, and Oxide is
-  only the scanner. It arrives as a mise tool; `mise run build` links its typography
-  plugin into place so `@plugin` resolves without a `package.json`.
+  only the scanner. It arrives as a mise tool; the `plugins` step in `Sando.toml` links
+  its typography plugin into place so `@plugin` resolves without a `package.json`.
+- `dev`, `serve` and `build` are sando's shared tasks, included in `mise.toml`; only
+  blit's own tasks are in `mise-tasks/`.
 - Pages are written as directory indexes (`dist/cv/index.html`) because nano-web
   resolves `/cv` to `/cv/`. Don't put extensions on internal links.
 - Adding a page means `templates/pages/<name>.html`, a module in `src/pages/` with its

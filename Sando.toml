@@ -26,7 +26,11 @@ fixed = ["favicon.ico", "robots.txt"]
 entries = ["/{locale}/", "/{locale}/cv", "/favicon.ico", "/robots.txt", "/cv.pdf"]
 
 # Tailwind resolves `@plugin "@tailwindcss/typography"` through node_modules
-# beside the stylesheet, which `mise run build` links into place first.
+# beside the stylesheet. Steps run in order, so the link is there before Tailwind.
+[[steps]]
+name = "plugins"
+build = "mise run plugins"
+
 [[steps]]
 name = "tailwind"
 build = "tailwindcss --input crates/blit/styles/app.css --output {assets}/style.css --minify"
