@@ -7,15 +7,15 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 
-#: templates/layout.html:88
+#: templates/layout.html:13
 msgid "change language"
 msgstr "змінити мову"
 
-#: templates/pages/index.html:13
+#: templates/pages/cv.html:5 templates/pages/index.html:10
 msgid "github"
 msgstr "github"
 
-#: templates/pages/index.html:6
+#: templates/pages/index.html:5
 msgid "james cleveland"
 msgstr "Джеймс Клівленд"
 
@@ -28,20 +28,20 @@ msgctxt "Locale dialog: the button that dismisses it"
 msgid "close"
 msgstr "закрити"
 
-#: templates/pages/index.html:7
+#: templates/pages/index.html:6
 msgid "senior full stack engineer"
 msgstr "старший full stack інженер"
 
-#: templates/pages/index.html:9
+#: templates/pages/index.html:8
 #, fuzzy
 msgid "cv-2026.08"
 msgstr "резюме-2025.01"
 
-#: templates/pages/cv.html:20
+#: templates/pages/cv.html:9
 msgid "download as pdf"
 msgstr "завантажити як pdf"
 
-#: templates/pages/index.html:11
+#: templates/pages/cv.html:4 templates/pages/index.html:9
 msgid "portfolio"
 msgstr "портфоліо"
 

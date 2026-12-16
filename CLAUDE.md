@@ -40,7 +40,10 @@ receives HTML, CSS and a font, nothing else.
   and `pages/`), bound to a struct at compile time
 - **i18n**: [askama_gettext](https://github.com/radiosilence/askama-gettext) — plain gettext `.po`, 36 locales, CLDR plurals
 - **Content**: `crates/blit/content/cv.typ`, the CV in Typst
-- **Styling**: TailwindCSS v4 CLI, Geist Mono
+- **Styling**: [koan-kit-web](https://ui.koan.rocks), the kōan web kit: its askama
+  components in the templates, its stylesheet (and Geist Mono) compiled by the
+  TailwindCSS v4 CLI. `styles/app.css` overrides the kit's colour tokens with the
+  site's and sizes the CV's headings; nothing else restyles the kit
 - **CV**: `src/cv.rs` compiles `content/cv.typ` twice with Typst, as pages
   for `/cv.pdf` and as HTML for the `/cv` article; `templates/cv.typ` styles
   both, branching on `target()`, with fonts from `fonts/` (all under `crates/blit`). The PDF is PDF/UA-1,
@@ -85,9 +88,10 @@ Key decisions:
   reaches fails it too.
 - Hashing is not decoration. nano-web picks caching by MIME type alone, so CSS,
   images and fonts are all served `immutable, max-age=1y`. `favicon.ico`,
-  `robots.txt` and `cv.pdf` are the exceptions — the first two are conventions and
+  `robots.txt`, `geist-mono.woff2` and `cv.pdf` are the exceptions — the first two are conventions and
   the CV's URL gets pasted into application forms, so they publish unhashed and
-  always. The first two are `[assets].fixed`; the PDF is rendered by the app and
+  always. The kit names the font with a hash in its query, which does the same job.
+  All but the PDF are `[assets].fixed`; the PDF is rendered by the app and
   served at `routes::CV_PDF`, never through `asset()`.
 - `dist/` is written entirely by the crawl, which clears it first. Only what
   something links to or an entry names is published.
@@ -98,8 +102,11 @@ Key decisions:
 - sando's version is in three places that move together: sdo and the shared tasks'
   tag in `mise.toml`, and the library in `Cargo.toml`.
 - Tailwind is the only JavaScript left — its compiler is TypeScript, and Oxide is
-  only the scanner. It arrives as a mise tool; the `plugins` step in `Sando.toml` links
-  its typography plugin into place so `@plugin` resolves without a `package.json`.
+  only the scanner. It arrives as a mise tool.
+- `mise run kit`, a step in `Sando.toml`, links the kit's source at the version
+  `Cargo.lock` names to `styles/kit`, so the markup and the rules are one release.
+  `mise run lint` runs its `kit-check`. The dark and light `--bg` are stated twice, in
+  `app.css` and in `Head::grounds` in `layout.html`; change them together.
 - `dev`, `serve` and `build` are sando's shared tasks, included in `mise.toml`; only
   blit's own tasks are in `mise-tasks/`.
 - Pages are written as directory indexes (`dist/cv/index.html`) because nano-web

@@ -1,0 +1,1 @@
+- **The CV links the portfolio.** It is in the contact details, on the page and in the PDF, and the page's header links it beside GitHub and the PDF.

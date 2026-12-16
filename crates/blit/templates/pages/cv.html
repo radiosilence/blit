@@ -1,14 +1,14 @@
 {% extends "layout.html" %}
+{% block home %}<a href="{{ urls.home }}" class="size-10 flex-none">{% include "logo.svg" %}</a>{% endblock %}
+{% block links %}
+  {{ kit::Button::quiet(__("portfolio").to_string()).href("https://radiosilence.dev") }}
+  {{ kit::Button::quiet(__("github").to_string()).href("https://github.com/radiosilence") }}
+  {{
+      kit::Button::quiet("pdf")
+          .href(crate::routes::CV_PDF)
+          .attr("aria-label", __("download as pdf").to_string())
+  }}
+{% endblock %}
 {% block content %}
-  <div class="mx-4 flex flex-col items-center lg:mx-0">
-    <section class="mb-12 max-w-5xl">
-      <a href="{{ urls.home }}">
-        <div class="text-brand mt-16 mb-8 size-32 lg:mt-32">{% include "logo.svg" %}</div>
-      </a>
-      <article class="prose prose-sm" lang="en-GB" dir="ltr">{{ cv|safe }}</article>
-    </section>
-  </div>
-
-  {# Pinned like the locale switcher, so it never sits in the CV's own flow. #}
-  <a href="{{ crate::routes::CV_PDF }}" class="fixed end-2 top-2 p-1 text-xs print:hidden">{{ __("download as pdf") }}</a>
+  <article class="prose cv pt-6 pb-24 sm:pt-10" lang="en-GB" dir="ltr">{{ cv|safe }}</article>
 {% endblock %}

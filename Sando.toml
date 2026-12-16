@@ -12,8 +12,9 @@ ready = "/healthz"
 dir = "crates/blit/assets"
 # Their URLs are a convention rather than ours: a browser asks for /favicon.ico
 # when a page links no icon, and a crawler asks for /robots.txt. No link can
-# carry a hash for them, so each is an entry below.
-fixed = ["favicon.ico", "robots.txt"]
+# carry a hash for them, so each is an entry below. The kit's stylesheet and its
+# `Head` both name the font, with a hash of it in the query.
+fixed = ["favicon.ico", "robots.txt", "geist-mono.woff2"]
 
 [prerender]
 # The crawl starts at / and follows every internal link, so this lists only
@@ -25,20 +26,20 @@ fixed = ["favicon.ico", "robots.txt"]
 # is a link handed to people and pasted into application forms.
 entries = ["/{locale}/", "/{locale}/cv", "/favicon.ico", "/robots.txt", "/cv.pdf"]
 
-# Tailwind resolves `@plugin "@tailwindcss/typography"` through node_modules
-# beside the stylesheet. Steps run in order, so the link is there before Tailwind.
+# Links the kōan web kit's source, at the version Cargo.lock names, to styles/kit:
+# the stylesheet and the font both come from it.
 [[steps]]
-name = "plugins"
-build = "mise run plugins"
+name = "kit"
+build = "mise run kit"
 
 [[steps]]
 name = "tailwind"
-build = "tailwindcss --input crates/blit/styles/app.css --output {assets}/style.css --minify"
+build = "cp crates/blit/styles/kit/geist-mono.woff2 {assets}/ && tailwindcss --input crates/blit/styles/app.css --output {assets}/style.css --minify"
 # Under `sdo dev`, Tailwind rebuilds the stylesheet itself when a template uses a
 # new class or the stylesheet's source changes, and sdo republishes it without
 # restarting the app: the source is Tailwind's (`on`), not the app's.
 on = ["crates/blit/styles/**"]
-watch = "tailwindcss --input crates/blit/styles/app.css --output {assets}/style.css --watch"
+watch = "cp crates/blit/styles/kit/geist-mono.woff2 {assets}/ && tailwindcss --input crates/blit/styles/app.css --output {assets}/style.css --watch"
 
 [i18n]
 source = "en-GB"

@@ -6,20 +6,18 @@
 {%- let tagline = __("james cleveland : senior full stack engineer") %}
 {%- let logo = asset("logo.png") %}
 {%- let stylesheet = asset("style.css") %}
-{%- let font = asset("geist-mono.woff2") %}
 {%- let touch_icon = asset("apple-touch-icon.png") %}
 {%- let icon_32 = asset("favicon-32x32.png") %}
 {%- let icon_16 = asset("favicon-16x16.png") %}
 {%- let manifest = asset("manifest.json") %}
-{%- let close_label = __p("Locale dialog: the button that dismisses it", "close") %}
+{%- let change_language = __("change language").to_string() %}
+{%- let close_label = __p("Locale dialog: the button that dismisses it", "close").to_string() %}
 <!doctype html>
 <html lang="{{ locale }}" dir="{{ dir }}">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ tagline }}</title>
+    {# The grounds are app.css's `--bg`, for the browser's own chrome. #}
+    {{ kit::Head::new(stylesheet).title(tagline.to_string()).grounds("#333333", "#ffffff") }}
 
-    <meta name="theme-color" content="#ffffff" />
     <meta name="application-name" content="blit.cc" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -54,8 +52,6 @@
       {%- endfor %}
     {%- endif %}
 
-    <link rel="stylesheet" href="{{ stylesheet }}" />
-    <link rel="preload" href="{{ font }}" as="font" type="font/woff2" crossorigin />
     <link rel="apple-touch-icon" sizes="180x180" href="{{ touch_icon }}" />
     <link rel="icon" type="image/png" sizes="32x32" href="{{ icon_32 }}" />
     <link rel="icon" type="image/png" sizes="16x16" href="{{ icon_16 }}" />
@@ -63,55 +59,46 @@
   </head>
 
   <body>
-    {% block content %}{% endblock %}
-
-    <nav class="fixed end-2 bottom-2 text-xs print:hidden">
-      <button
-        type="button"
-        command="show-modal"
-        commandfor="locale-dialog"
-        class="cursor-pointer p-1 underline"
-      >{{ locale }}</button>
-    </nav>
-
     {#
-      `open:flex` rather than `flex`: an unconditional display would defeat the UA's
-      `dialog:not([open]) { display: none }` and leak the dialog into the page.
+      The kit's bar by its class, since its component always leads with a wordmark:
+      no rule, in the page's column, scrolling away with it.
     #}
-    <dialog
-      id="locale-dialog"
-      closedby="any"
-      aria-labelledby="locale-heading"
-      class="m-auto max-h-[80vh] w-[min(44rem,calc(100vw-2rem))] flex-col overflow-hidden bg-white p-0 text-brand-dark open:flex backdrop:bg-black/60 backdrop:backdrop-blur-sm dark:bg-brand-surface dark:text-brand-light"
-    >
-      <header class="flex items-center justify-between px-4 py-3">
-        <h2 id="locale-heading" class="text-sm font-semibold normal-case">{{ __("change language") }}</h2>
-        <form method="dialog">
-          <button
-            class="flex size-8 cursor-pointer items-center justify-center text-xl leading-none opacity-70 hover:opacity-100"
-            aria-label="{{ close_label }}"
-          >
-            ×
-          </button>
-        </form>
-      </header>
+    <header class="topbar column static border-b-0 print:hidden">
+      {% block home %}{% endblock %}
+      <nav class="-me-2 ms-auto flex flex-wrap justify-end sm:gap-x-2">
+        {% block links %}{% endblock %}
+        {{
+            kit::Button::quiet(locale)
+                .opens("locale-dialog")
+                .class("normal-case")
+                .attr("title", change_language)
+        }}
+      </nav>
+    </header>
 
-      <ul class="grid grid-cols-2 overflow-y-auto p-2 sm:grid-cols-3">
+    <main class="column">{% block content %}{% endblock %}</main>
+
+    {%- filter kit::wrap(kit::Sheet::new("locale-dialog", change_language).close(close_label)) %}
+      {#
+        The list scrolls rather than the sheet: focus opens on the current locale, and
+        further down the list that would take the title and the close button with it.
+      #}
+      <ul class="-m-1 grid max-h-[calc(85dvh-8rem)] list-none grid-cols-2 gap-x-4 overflow-y-auto p-1 sm:grid-cols-3">
         {%- for option in locale_links %}
-          <li>
+          <li class="min-w-0">
             <a
               href="{{ option.href }}"
               hreflang="{{ option.code }}"
               lang="{{ option.code }}"
               {%- if option.current %} aria-current="true" autofocus{% endif %}
-              class="block px-3 py-2 no-underline hover:bg-brand-mid/20 {% if option.current %}text-brand{% else %}text-inherit{% endif %}"
+              class="card py-2 {% if option.current %}text-brand{% else %}hover:text-brand{% endif %}"
             >
-              <span class="block truncate text-sm">{{ option.name }}</span>
-              <span class="block truncate text-xs opacity-60">{{ option.place }}</span>
+              <span class="block truncate">{{ option.name }}</span>
+              <span class="block truncate text-fine text-muted">{{ option.place }}</span>
             </a>
           </li>
         {%- endfor %}
       </ul>
-    </dialog>
+    {%- endfilter %}
   </body>
 </html>

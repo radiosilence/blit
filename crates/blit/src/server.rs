@@ -152,8 +152,7 @@ mod tests {
             )
             .expect("staging an asset");
         }
-        let css = r#"@font-face{src:url("/geist-mono.woff2")}"#;
-        std::fs::write(staging.path().join("style.css"), css).expect("staging the stylesheet");
+        std::fs::write(staging.path().join("style.css"), "").expect("staging the stylesheet");
         let published = tempfile::tempdir().expect("a published directory");
         let fixed = ["favicon.ico".to_owned(), "robots.txt".to_owned()];
         let options = sando::pipeline::Options {

@@ -92,6 +92,7 @@
   role: "senior full stack engineer",
   email: "jc@blit.cc",
   github: "radiosilence",
+  portfolio: "radiosilence.dev",
   location: [London or remote. I like working with people in person, as long as there's some
     flexibility.],
   keywords: daily + strong-skills,

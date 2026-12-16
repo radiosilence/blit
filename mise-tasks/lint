@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
-#MISE description="Lint with clippy"
+#MISE description="Lint with clippy, and check the templates' classes against the web kit"
+#MISE depends=["kit"]
 set -euo pipefail
 cargo clippy --workspace --all-targets -- -D warnings
+node crates/blit/styles/kit/kit-check.mjs crates/blit/templates

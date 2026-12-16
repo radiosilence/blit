@@ -6,15 +6,15 @@ msgstr ""
 "Language: ko-KR\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: templates/layout.html:88
+#: templates/layout.html:13
 msgid "change language"
 msgstr "언어 변경"
 
-#: templates/pages/index.html:13
+#: templates/pages/cv.html:5 templates/pages/index.html:10
 msgid "github"
 msgstr "github"
 
-#: templates/pages/index.html:6
+#: templates/pages/index.html:5
 msgid "james cleveland"
 msgstr "제임스 클리블랜드"
 
@@ -27,20 +27,20 @@ msgctxt "Locale dialog: the button that dismisses it"
 msgid "close"
 msgstr "닫기"
 
-#: templates/pages/index.html:7
+#: templates/pages/index.html:6
 msgid "senior full stack engineer"
 msgstr "시니어 풀스택 엔지니어"
 
-#: templates/pages/index.html:9
+#: templates/pages/index.html:8
 #, fuzzy
 msgid "cv-2026.08"
 msgstr "cv-2025.01"
 
-#: templates/pages/cv.html:20
+#: templates/pages/cv.html:9
 msgid "download as pdf"
 msgstr "PDF로 다운로드"
 
-#: templates/pages/index.html:11
+#: templates/pages/cv.html:4 templates/pages/index.html:9
 msgid "portfolio"
 msgstr "포트폴리오"
 

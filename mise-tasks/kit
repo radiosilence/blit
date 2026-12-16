@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#MISE description="Link the koan-kit-web source Cargo.lock names to styles/kit"
+#MISE hide=true
+#
+# The crate carries the stylesheet its components are drawn with, so compiling from
+# its source keeps the markup and the rules at one release.
+set -euo pipefail
+manifest=$(cargo metadata --format-version 1 --locked | node -e '
+  const { packages } = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+  console.log(packages.find((p) => p.name === "koan-kit-web").manifest_path);')
+ln -sfn "$(dirname "$manifest")" crates/blit/styles/kit

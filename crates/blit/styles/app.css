@@ -1,150 +1,100 @@
 @import "tailwindcss" source(none);
-@plugin "@tailwindcss/typography";
-
-/* Utility classes only ever appear in the templates; the CV's markup gets `prose`. */
 @source "../templates";
-
-@font-face {
-  font-family: "Geist Mono";
-  src: url("/geist-mono.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@theme {
-  --color-brand: #e65e5e;
-  --color-brand-light: #ccc;
-  --color-brand-mid: #666666;
-  --color-brand-dark: #333;
-  /* Raised surfaces (the locale dialog) — brand-dark on brand-dark would vanish. */
-  --color-brand-surface: #3d3d3d;
-  --default-font-family: "Geist Mono";
-}
-
-@layer utilities {
-  .prose {
-    color: inherit;
-    --tw-prose-body: inherit;
-    --tw-prose-headings: inherit;
-    --tw-prose-lead: inherit;
-    --tw-prose-links: inherit;
-    --tw-prose-bold: inherit;
-    --tw-prose-counters: inherit;
-    --tw-prose-bullets: inherit;
-    --tw-prose-quotes: inherit;
-    --tw-prose-captions: inherit;
-    --tw-prose-code: inherit;
-    --tw-prose-pre-code: inherit;
-    --tw-prose-pre-bg: inherit;
-    @apply max-w-full;
-  }
-
-  /*
-   * @tailwindcss/typography wraps its rules in :where(), which has zero specificity,
-   * so the site's element rules used to beat them just by being unlayered. Now that
-   * those live in `base` — a lower layer — the plugin wins inside .prose and the CV
-   * comes out with bold headings and body-coloured links. Restate them here, where
-   * `.prose h1` (0,1,1) outranks `.prose :where(h1)` (0,1,0).
-   */
-  .prose h1 {
-    @apply text-4xl font-extralight;
-  }
-
-  .prose h2 {
-    @apply text-2xl font-thin;
-  }
-
-  .prose h3 {
-    @apply text-sm font-semibold;
-  }
-
-  .prose strong {
-    @apply font-semibold;
-  }
-
-  .prose a,
-  .prose a:visited,
-  .prose a:active {
-    @apply text-brand underline;
-  }
-
-  .prose a:hover {
-    @apply text-brand-mid;
-  }
-
-  /*
-   * The plugin renders literal backticks around inline code and sets it at 600.
-   * The page is already Geist Mono throughout, so the backticks are noise and the
-   * weight makes `code` indistinguishable from `strong`. Same specificity trick as
-   * above: `.prose code::before` (0,1,2) beats `.prose :where(code)::before` (0,1,1).
-   */
-  .prose code {
-    font-weight: inherit;
-  }
-
-  .prose code::before,
-  .prose code::after {
-    content: none;
-  }
-}
+@import "./kit/theme.css";
 
 /*
- * These must sit in `base`. Unlayered rules beat every @layer regardless of
- * specificity, so an unlayered `a` would override utilities like `no-underline`
- * on the elements that need to opt out.
+ * The kōan web kit draws the site; these are the site's own colours in place of
+ * kōan's, dark then light. `strong` is the ink itself: headings are set apart by
+ * size and weight. layout.html gives both `--bg` values to `Head` as well.
  */
+:root {
+  --bg: #333333;
+  --surface: #3d3d3d;
+  --rule: #4d4d4d;
+  --hover: #666666;
+  --ink: #cccccc;
+  --strong: #cccccc;
+  --muted: #ababab;
+  --brand: #e65e5e;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --surface: #f2f2f2;
+    --rule: #e0e0e0;
+    --hover: #c4c4c4;
+    --ink: #333333;
+    --strong: #333333;
+    --muted: #666666;
+    --brand: #e65e5e;
+  }
+}
+
 @layer base {
-  a,
-  a:visited,
-  a:active {
-    @apply text-brand underline;
+  /* A link to a role in the CV lands clear of the window's edge. */
+  html {
+    @apply scroll-pt-8;
+  }
+}
+
+@layer components {
+  /* The page's column. The kit's `Head` lets the page reach under a phone's cutout, so
+   * held sideways its edges keep clear of it. */
+  .column {
+    @apply mx-auto w-full max-w-5xl;
+    --gutter: 1.25rem;
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
   }
 
-  a:hover {
-    @apply text-brand-mid;
-  }
-
-  body {
-    @apply text-brand-dark;
-  }
-
-  h1,
-  h2 {
-    @apply lowercase;
-  }
-
-  h1 {
-    @apply text-3xl font-extralight;
-  }
-
-  h2 {
-    @apply text-2xl font-thin;
-  }
-
-  h3 {
-    @apply text-sm font-semibold;
-  }
-
-  strong {
-    @apply font-semibold;
-  }
-
-  /* The UA default is Chrome blue, which is the one off-brand colour on the site. */
-  :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    body {
-      @apply bg-brand-dark text-brand-light;
+  @media (width >= 40rem) {
+    .column {
+      --gutter: 2.5rem;
     }
   }
 }
 
+/* The CV is a whole page rather than a description inside one, so its headings take
+ * the kit's page scale over its `prose`, and its text is spaced for reading. */
+@layer components {
+  .cv {
+    @apply leading-relaxed;
+  }
+
+  .cv li + li {
+    @apply mt-2;
+  }
+
+  .cv dt {
+    @apply mt-4 font-semibold;
+  }
+
+  .cv dd {
+    @apply ms-0 mt-1 ps-[2ch];
+  }
+
+  .cv h1 {
+    @apply text-display font-extralight lowercase;
+  }
+
+  .cv h2 {
+    @apply mt-12 text-title font-thin lowercase;
+  }
+
+  .cv h3 {
+    @apply font-semibold;
+  }
+
+  .cv h3 small {
+    @apply font-normal text-muted;
+  }
+}
+
 @media print {
+  /* The kit's sizes are in pixels, so the page is scaled rather than its root size. */
   html {
-    font-size: 67%;
+    zoom: 0.67;
   }
 
   h2,
