@@ -13,8 +13,10 @@ rust = { version = "latest", components = "rustfmt,clippy" }
 # next to the stylesheet, so `mise run build` links it into place from here.
 "npm:@tailwindcss/typography" = "0.5.20"
 # sdo builds the site (`mise run build`) and serves it in development (`mise run dev`).
-# Cargo.toml takes the sando library from the same minor release. Our own tool, so mise's wait before installing a new release is off.
-"github:radiosilence/sando" = { version = "latest", minimum_release_age = "0" }
+# Cargo.toml takes the sando library from the same minor release; move both together.
+# Not `latest`, which an older release already installed satisfies. Our own tool, so
+# mise's wait before installing a new release is off.
+"github:radiosilence/sando" = { version = "0.5", minimum_release_age = "0" }
 # Used by the deploy recipe; pinned here so CI gets them from the same place as a laptop.
 gh = "latest"
 # Installs the pre-commit hook in lefthook.yml (`mise run setup:hooks`).
