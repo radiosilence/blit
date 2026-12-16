@@ -1,0 +1,1 @@
+- **The CV says why the personal projects are built to be accessible.** The introduction listed what James works with and how, and nothing about who the software is for.
