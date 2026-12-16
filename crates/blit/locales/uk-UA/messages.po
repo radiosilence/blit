@@ -11,7 +11,7 @@ msgstr ""
 msgid "change language"
 msgstr "змінити мову"
 
-#: templates/pages/index.html:11
+#: templates/pages/index.html:13
 msgid "github"
 msgstr "github"
 
@@ -37,7 +37,11 @@ msgstr "старший full stack інженер"
 msgid "cv-2026.08"
 msgstr "резюме-2025.01"
 
-#: templates/pages/cv.html:21
+#: templates/pages/cv.html:20
 msgid "download as pdf"
 msgstr "завантажити як pdf"
+
+#: templates/pages/index.html:11
+msgid "portfolio"
+msgstr "портфоліо"
 

@@ -10,7 +10,7 @@ msgstr ""
 msgid "change language"
 msgstr "ބަސް ބަދަލުކުރުން"
 
-#: templates/pages/index.html:11
+#: templates/pages/index.html:13
 msgid "github"
 msgstr "github"
 
@@ -36,7 +36,11 @@ msgstr "ސީނިއަރ ފުލް ސްޓެކް އިންޖިނިއަރ"
 msgid "cv-2026.08"
 msgstr "cv-2025.01"
 
-#: templates/pages/cv.html:21
+#: templates/pages/cv.html:20
 msgid "download as pdf"
 msgstr "PDF ގޮތުގައި ޑައުންލޯޑު ކުރޭ"
+
+#: templates/pages/index.html:11
+msgid "portfolio"
+msgstr ""
 
