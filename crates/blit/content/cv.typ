@@ -112,8 +112,7 @@ than mine.
 I think technology should free people, and too much of it is built to extract value from them. What I
 make in my own time is free and open source, so people can own their music and their data instead of
 renting them. That only works if you don't have to be an engineer to use it, which is why I care so
-much about quality and UX. With #link("https://koan.rocks")[kōan], anyone can share their music
-collection from their own computer and play it on their phone.
+much about quality and UX.
 
 My recent projects are AI-assisted. Without experience, these tools make it easy to stop learning;
 with it, you know which questions to ask in order to get things built quickly and without a loss of
