@@ -160,7 +160,8 @@ changed the translation moves across and is flagged `fuzzy` — reworded English
 the same message with a new id, and the alternative is asking 36 languages for a
 string they already have. What finds nowhere to go is deleted. Both are named in the
 output, because between them they're everything extraction does to a translator's
-work. Run it with `mise run i18n-sync`; `mise run dev` does not.
+work. `mise run dev` does not run it, so CI fails (`mise run i18n-check`) when a
+change to the templates' messages has not reached the catalogues.
 
 Which leaves `fuzzy` meaning only what a translator meant by it, so `[i18n].fuzzy` in
 `Sando.toml` decides what to do with one. This site skips them, as `msgfmt`
@@ -270,11 +271,11 @@ to emulate. A local `mise run docker:build` loads the host's architecture only, 
 `--load` takes a single image rather than a list.
 
 GitHub Actions supplies the environment — a checkout, the mise toolchain, registry
-credentials and a build cache — and decides what runs. Each step is a just
-recipe, so the same pipeline runs on a laptop:
+credentials and a build cache — and decides what runs. Each step is a mise
+task, so the same pipeline runs on a laptop:
 
 ```bash
-mise run lint fmt-check test               # what the Rust job runs
+mise run -j 1 lint ::: fmt:check ::: test ::: i18n-check  # what the Rust job runs
 mise run changelog:check                   # what the Changelog job runs
 mise run build                             # what the Site job runs
 mise run docker:image                      # what the Container image job builds from dist/
