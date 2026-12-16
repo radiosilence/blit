@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% block content %}
-  <div class="mt-12 mb-8 flex items-end justify-between gap-4 sm:mt-20">
+  <div class="mt-6 mb-8 flex items-end justify-between gap-4 sm:mt-12">
     <div class="text-brand size-32 flex-none">{% include "logo.svg" %}</div>
     {{
         kit::Button::bordered(__("download as pdf").to_string())

@@ -44,7 +44,3 @@ msgstr "pdf-ээр татах"
 msgid "portfolio"
 msgstr ""
 
-#: templates/layout.html:62
-msgid "skip to content"
-msgstr "агуулга руу шилжих"
-

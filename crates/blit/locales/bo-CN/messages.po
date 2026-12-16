@@ -44,7 +44,3 @@ msgstr "PDF ཐོག་ཕབ་ལེན།"
 msgid "portfolio"
 msgstr ""
 
-#: templates/layout.html:62
-msgid "skip to content"
-msgstr "ནང་དོན་ལ་མཆོངས།"
-

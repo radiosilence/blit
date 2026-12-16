@@ -45,7 +45,3 @@ msgstr "تنزيل كملف PDF"
 msgid "portfolio"
 msgstr "معرض الأعمال"
 
-#: templates/layout.html:62
-msgid "skip to content"
-msgstr "انتقل إلى المحتوى"
-

@@ -44,7 +44,3 @@ msgstr "ดาวน์โหลดเป็น PDF"
 msgid "portfolio"
 msgstr "ผลงาน"
 
-#: templates/layout.html:62
-msgid "skip to content"
-msgstr "ข้ามไปยังเนื้อหา"
-

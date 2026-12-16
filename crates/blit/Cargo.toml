@@ -9,8 +9,7 @@ askama_gettext.workspace = true
 sando = { workspace = true, features = ["assets", "listener"] }
 anyhow = "1"
 # The components, and in its source the stylesheet they are drawn with.
-# Not yet on crates.io: radiosilence/koan#2515. Becomes `"0.19"` once that is published.
-koan-kit-web = { git = "https://github.com/radiosilence/koan", rev = "ea7dc59bb85941eeb5e8cc715e7c86d9765dedd0" }
+koan-kit-web = "0.19"
 axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] }
 tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
 tower = { version = "0.5.3", features = ["limit", "load-shed", "util"] }

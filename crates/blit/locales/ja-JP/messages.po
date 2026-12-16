@@ -44,7 +44,3 @@ msgstr "PDFでダウンロード"
 msgid "portfolio"
 msgstr "ポートフォリオ"
 
-#: templates/layout.html:62
-msgid "skip to content"
-msgstr "本文へスキップ"
-

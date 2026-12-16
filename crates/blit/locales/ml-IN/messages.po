@@ -44,7 +44,3 @@ msgstr "PDF ആയി ഡൗൺലോഡ് ചെയ്യുക"
 msgid "portfolio"
 msgstr ""
 
-#: templates/layout.html:62
-msgid "skip to content"
-msgstr "ഉള്ളടക്കത്തിലേക്ക് പോകുക"
-

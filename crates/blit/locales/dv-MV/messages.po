@@ -44,7 +44,3 @@ msgstr "PDF ގޮތުގައި ޑައުންލޯޑު ކުރޭ"
 msgid "portfolio"
 msgstr ""
 
-#: templates/layout.html:62
-msgid "skip to content"
-msgstr "ކޮންޓެންޓަށް ދޭ"
-

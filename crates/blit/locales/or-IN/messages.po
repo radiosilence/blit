@@ -44,7 +44,3 @@ msgstr "PDF ଭାବରେ ଡାଉନଲୋଡ୍ କରନ୍ତୁ"
 msgid "portfolio"
 msgstr ""
 
-#: templates/layout.html:62
-msgid "skip to content"
-msgstr "ମୁଖ୍ୟ ବିଷୟବସ୍ତୁକୁ ଯାଆନ୍ତୁ"
-

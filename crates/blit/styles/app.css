@@ -32,9 +32,9 @@
 }
 
 @layer base {
-  /* A link to a role in the CV lands clear of the bar. */
+  /* A link to a role in the CV lands clear of the window's edge. */
   html {
-    @apply scroll-pt-20;
+    @apply scroll-pt-8;
   }
 }
 

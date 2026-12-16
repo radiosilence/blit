@@ -44,7 +44,3 @@ msgstr "télécharger en pdf"
 msgid "portfolio"
 msgstr "portfolio"
 
-#: templates/layout.html:62
-msgid "skip to content"
-msgstr "aller au contenu"
-

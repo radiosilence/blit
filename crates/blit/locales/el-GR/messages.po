@@ -44,7 +44,3 @@ msgstr "λήψη ως pdf"
 msgid "portfolio"
 msgstr "χαρτοφυλάκιο"
 
-#: templates/layout.html:62
-msgid "skip to content"
-msgstr "μετάβαση στο περιεχόμενο"
-

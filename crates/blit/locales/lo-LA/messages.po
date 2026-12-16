@@ -44,7 +44,3 @@ msgstr "ດາວໂຫຼດເປັນ PDF"
 msgid "portfolio"
 msgstr ""
 
-#: templates/layout.html:62
-msgid "skip to content"
-msgstr "ຂ້າມໄປຫາເນື້ອຫາ"
-

@@ -59,8 +59,12 @@
   </head>
 
   <body>
-    {{ kit::SkipLink::new(__("skip to content").to_string(), "content") }}
-    {%- filter kit::wrap(kit::TopBar::new("blit.cc", urls.home).class("print:hidden")) %}
+    {# No rule and not stuck to the top: it scrolls away with the page. #}
+    {%-
+        filter kit::wrap(
+            kit::TopBar::new("blit.cc", urls.home).class("static border-b-0 print:hidden"),
+        )
+    %}
       {{
           kit::Button::quiet(locale)
               .opens("locale-dialog")
@@ -69,7 +73,7 @@
       }}
     {%- endfilter %}
 
-    <main id="content" class="mx-auto w-full max-w-5xl px-5 sm:px-10">{% block content %}{% endblock %}</main>
+    <main class="mx-auto w-full max-w-5xl px-5 sm:px-10">{% block content %}{% endblock %}</main>
 
     {%- filter kit::wrap(kit::Sheet::new("locale-dialog", change_language).close(close_label)) %}
       <ul class="m-0 grid list-none grid-cols-2 gap-x-4 p-0 sm:grid-cols-3">

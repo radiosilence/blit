@@ -45,7 +45,3 @@ msgstr "завантажити як pdf"
 msgid "portfolio"
 msgstr "портфоліо"
 
-#: templates/layout.html:62
-msgid "skip to content"
-msgstr "перейти до вмісту"
-

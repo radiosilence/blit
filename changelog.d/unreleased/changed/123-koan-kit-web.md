@@ -1,1 +1,1 @@
-- **The site is drawn with the kōan web kit, in its own colours.** Its components and stylesheet replace the site's element rules and the typography plugin, with a bar holding the way home and the language button, and a skip link.
+- **The site is drawn with the kōan web kit, in its own colours.** Its components and stylesheet replace the site's element rules and the typography plugin, and the language button moves from the bottom corner to the top of the page.

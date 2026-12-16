@@ -44,7 +44,3 @@ msgstr "PDF로 다운로드"
 msgid "portfolio"
 msgstr "포트폴리오"
 
-#: templates/layout.html:62
-msgid "skip to content"
-msgstr "본문으로 건너뛰기"
-

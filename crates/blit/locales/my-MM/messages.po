@@ -44,7 +44,3 @@ msgstr "PDF အဖြစ် ဒေါင်းလုဒ်လုပ်ရန်"
 msgid "portfolio"
 msgstr ""
 
-#: templates/layout.html:62
-msgid "skip to content"
-msgstr "အကြောင်းအရာသို့ ကျော်သွားရန်"
-
