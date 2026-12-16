@@ -2291,8 +2291,9 @@ dependencies = [
 
 [[package]]
 name = "sando"
-version = "0.1.0"
-source = "git+https://github.com/radiosilence/sando?tag=v0.1.0#b920d4573f5e4f542aee82091bc922d03a3893aa"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4f1bc8c7ee2b023798e083352abf5be55870df99594f516a6e84d6e14a8e5afc"
 dependencies = [
  "bytes",
  "http",

@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 mise run serve        # sdo serve: the server, rendering each page on request, on :3000
-mise run dev          # Rebuild dist/ on change, serve it on :3000 with nano-web
+mise run dev          # sdo dev: every change shown in the open page, on :3000
 mise run build        # sdo build: Tailwind, the hashed assets, then the crawl into dist/
 mise run check        # clippy, rustfmt, tests, actionlint and the changelog
 mise run ci           # Everything CI checks: check, audit, then build
@@ -45,9 +45,7 @@ receives HTML, CSS and a font, nothing else.
   both, branching on `target()`, with fonts from `fonts/` (all under `crates/blit`). The PDF is PDF/UA-1,
   and any Typst warning from either compile fails the build. Unhashed URL, because
   it gets pasted into application forms
-- **Toolchain**: mise (`mise.toml`) — rust, just, watchexec, tailwind, gh. nano-web
-  is not pinned there: it serves `dist/` for `mise run dev`, and nothing the build does needs a
-  server
+- **Toolchain**: mise (`mise.toml`) — rust, sdo, tailwind, gh
 - **Deployment**: container image → k3s on a Hetzner VPS, behind Traefik terminating
   Let's Encrypt over DNS-01. Cloudflare serves DNS only, no proxy or tunnel. The
   cluster and this deployment are one Pulumi program in
@@ -96,8 +94,8 @@ Key decisions:
   their references are rewritten before their own hash is taken. Tailwind is a
   `[[steps]]` entry writing `{assets}/style.css`, sdo's staging directory, so the
   rewrite has a fixed input.
-- sdo is pinned in `mise.toml` to the sando release `Cargo.toml` pins the library
-  to; move both together.
+- `mise.toml` installs the latest sdo, and `Cargo.toml` takes the sando library from
+  crates.io; when sando has a new minor release, move the library to it.
 - Tailwind is the only JavaScript left — its compiler is TypeScript, and Oxide is
   only the scanner. It arrives as a mise tool; `mise run build` links its typography
   plugin into place so `@plugin` resolves without a `package.json`.

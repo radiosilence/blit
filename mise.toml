@@ -3,8 +3,6 @@
 # minimal profile leaves out — a laptop tends to have them from rustup already, a
 # clean runner does not.
 rust = { version = "latest", components = "rustfmt,clippy" }
-# Rebuilds on change for `mise run dev`.
-watchexec = "latest"
 # Tailwind is the one part of the build that is still JavaScript — its compiler is
 # TypeScript, and Oxide is only the scanner — so it arrives as a pinned tool rather
 # than as a package manifest and a node_modules tree. Pinned exactly, with its
@@ -14,9 +12,8 @@ watchexec = "latest"
 # The `prose` styles the CV uses. Tailwind resolves `@plugin` against node_modules
 # next to the stylesheet, so `mise run build` links it into place from here.
 "npm:@tailwindcss/typography" = "0.5.20"
-# sdo builds the site (`mise run build`): the release binary, at the release
-# Cargo.toml pins the sando library to, so the toolchain and the library cannot
-# disagree. Our own tool, so mise's wait before installing a new release is off.
+# sdo builds the site (`mise run build`) and serves it in development (`mise run dev`).
+# Cargo.toml takes the sando library from the same minor release. Our own tool, so mise's wait before installing a new release is off.
 "github:radiosilence/sando" = { version = "latest", minimum_release_age = "0" }
 # Used by the deploy recipe; pinned here so CI gets them from the same place as a laptop.
 gh = "latest"

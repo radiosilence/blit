@@ -36,8 +36,6 @@ build script derives each locale's endonym, place and direction from ICU4X, and
 
 ## Stack
 
-- [just](https://just.systems) runs the recipes, and
-  [watchexec](https://watchexec.github.io) reruns the build on change for `mise run dev`
 - [Askama](https://askama.rs) renders `crates/blit/templates/`, bound to a struct at
   compile time — a field a template names but the struct lacks fails `cargo build`
 - [askama_gettext](https://github.com/radiosilence/askama-gettext) handles the messages: `__`/`__p`/`__n` in the template,
@@ -45,9 +43,8 @@ build script derives each locale's endonym, place and direction from ICU4X, and
 - [TailwindCSS](https://tailwindcss.com) v4 with Geist Mono
 - [Typst](https://typst.app), as a library, typesets the CV into both `/cv` and
   `/cv.pdf`
-- Everything the build needs is pinned in [mise](https://mise.jdx.dev): rust, just,
-  sdo, watchexec, tailwind, gh. [nano-web](https://github.com/radiosilence/nano-web) serves
-  `dist/` for `mise run dev` and is yours to install
+- Everything the build needs is installed by [mise](https://mise.jdx.dev), which also runs
+  the tasks: rust, sdo, tailwind, gh
 
 The build is a Rust binary. Tailwind is the only JavaScript left in it — its
 compiler is TypeScript, and Oxide is only the scanner — so it arrives as a
@@ -77,7 +74,7 @@ before their own hash is taken. `favicon.ico` and `robots.txt` keep their names.
 ```bash
 mise run serve   # sdo serve: renders each page on request at http://127.0.0.1:3000
 mise run build   # sdo build: crawls the server into dist/, which production serves
-mise run dev     # rebuilds dist/ on change and serves it with nano-web, as production does
+mise run dev     # sdo dev: every change shown in the open page at http://127.0.0.1:3000
 ```
 
 The server listens where sdo says (`SANDO_ADDR`), reads the published assets from
@@ -163,7 +160,7 @@ changed the translation moves across and is flagged `fuzzy` — reworded English
 the same message with a new id, and the alternative is asking 36 languages for a
 string they already have. What finds nowhere to go is deleted. Both are named in the
 output, because between them they're everything extraction does to a translator's
-work and `mise run dev` runs it on every save.
+work. Run it with `mise run i18n-sync`; `mise run dev` does not.
 
 Which leaves `fuzzy` meaning only what a translator meant by it, so `[i18n].fuzzy` in
 `Sando.toml` decides what to do with one. This site skips them, as `msgfmt`
@@ -200,7 +197,7 @@ The source locale is served at `/` and `/cv`; every other locale is prefixed
 
 | Command             | Notes                                              |
 | ------------------- | -------------------------------------------------- |
-| `mise run dev`          | Rebuild on change, serve on :3000                  |
+| `mise run dev`          | `sdo dev`: changes shown in the open page, on :3000 |
 | `mise run build`        | `sdo build`: the site into `dist/`                 |
 | `mise run check`        | Clippy, rustfmt, tests, actionlint, changelog      |
 | `mise run ci`           | Everything CI checks: `check`, `audit`, `build`    |
