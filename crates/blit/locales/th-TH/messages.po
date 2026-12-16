@@ -6,15 +6,15 @@ msgstr ""
 "Language: th-TH\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: templates/layout.html:88
+#: templates/layout.html:13
 msgid "change language"
 msgstr "เปลี่ยนภาษา"
 
-#: templates/pages/index.html:13
+#: templates/pages/index.html:10
 msgid "github"
 msgstr "github"
 
-#: templates/pages/index.html:6
+#: templates/pages/index.html:5
 msgid "james cleveland"
 msgstr "เจมส์ คลีฟแลนด์"
 
@@ -27,20 +27,24 @@ msgctxt "Locale dialog: the button that dismisses it"
 msgid "close"
 msgstr "ปิด"
 
-#: templates/pages/index.html:7
+#: templates/pages/index.html:6
 msgid "senior full stack engineer"
 msgstr "วิศวกรฟูลสแตกอาวุโส"
 
-#: templates/pages/index.html:9
+#: templates/pages/index.html:8
 #, fuzzy
 msgid "cv-2026.08"
 msgstr "cv-2025.01"
 
-#: templates/pages/cv.html:20
+#: templates/pages/cv.html:6
 msgid "download as pdf"
 msgstr "ดาวน์โหลดเป็น PDF"
 
-#: templates/pages/index.html:11
+#: templates/pages/index.html:9
 msgid "portfolio"
 msgstr "ผลงาน"
+
+#: templates/layout.html:62
+msgid "skip to content"
+msgstr "ข้ามไปยังเนื้อหา"
 

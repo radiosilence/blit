@@ -6,15 +6,15 @@ msgstr ""
 "Language: ta-IN\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: templates/layout.html:88
+#: templates/layout.html:13
 msgid "change language"
 msgstr "மொழியை மாற்று"
 
-#: templates/pages/index.html:13
+#: templates/pages/index.html:10
 msgid "github"
 msgstr "github"
 
-#: templates/pages/index.html:6
+#: templates/pages/index.html:5
 msgid "james cleveland"
 msgstr "ஜேம்ஸ் கிளீவ்லண்ட்"
 
@@ -27,20 +27,24 @@ msgctxt "Locale dialog: the button that dismisses it"
 msgid "close"
 msgstr "மூடு"
 
-#: templates/pages/index.html:7
+#: templates/pages/index.html:6
 msgid "senior full stack engineer"
 msgstr "சீனியர் ஃபுல் ஸ்டேக் என்ஜினியர்"
 
-#: templates/pages/index.html:9
+#: templates/pages/index.html:8
 #, fuzzy
 msgid "cv-2026.08"
 msgstr "cv-2025.01"
 
-#: templates/pages/cv.html:20
+#: templates/pages/cv.html:6
 msgid "download as pdf"
 msgstr "PDF ஆகப் பதிவிறக்கு"
 
-#: templates/pages/index.html:11
+#: templates/pages/index.html:9
 msgid "portfolio"
 msgstr ""
+
+#: templates/layout.html:62
+msgid "skip to content"
+msgstr "உள்ளடக்கத்திற்குச் செல்லவும்"
 

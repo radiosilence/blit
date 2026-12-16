@@ -1,4 +1,4 @@
-node_modules
+crates/blit/styles/kit
 dist
 .DS_Store
 .cache

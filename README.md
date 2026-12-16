@@ -40,7 +40,9 @@ build script derives each locale's endonym, place and direction from ICU4X, and
   compile time — a field a template names but the struct lacks fails `cargo build`
 - [askama_gettext](https://github.com/radiosilence/askama-gettext) handles the messages: `__`/`__p`/`__n` in the template,
   extraction through Askama's own parser, plural selection from CLDR
-- [TailwindCSS](https://tailwindcss.com) v4 with Geist Mono
+- [koan-kit-web](https://ui.koan.rocks), the kōan web kit, for the components, the
+  stylesheet and Geist Mono, in this site's colours
+- [TailwindCSS](https://tailwindcss.com) v4
 - [Typst](https://typst.app), as a library, typesets the CV into both `/cv` and
   `/cv.pdf`
 - Everything the build needs is installed by [mise](https://mise.jdx.dev), which also runs
@@ -68,7 +70,8 @@ reaches.
 sdo also builds the assets: Tailwind runs as a step in `Sando.toml`, and every file
 in `crates/blit/assets/` is published under a content-hashed name, with the
 stylesheet's and the manifest's references to the font and the icons rewritten
-before their own hash is taken. `favicon.ico` and `robots.txt` keep their names.
+before their own hash is taken. `favicon.ico` and `robots.txt` keep their names,
+and so does the font, which the web kit asks for with a hash in the query.
 `/cv.pdf` is not an asset: the app renders it and serves it at that name.
 
 ```bash
@@ -98,8 +101,9 @@ crates/blit/
     bin/blit-i18n.rs  extraction into the catalogues
     config.rs (Sando.toml's constants)  cv.rs
   templates/          layout.html, pages/, and cv.typ, the CV's Typst styling
-  styles/app.css      Tailwind's input
-  assets/             icons, the font, the logo, robots.txt and the manifest
+  styles/app.css      Tailwind's input: the site's colours over the web kit's, and the CV
+  styles/kit          a link to the web kit's source, made by `mise run kit` (ignored)
+  assets/             icons, the logo, robots.txt and the manifest
   locales/            one gettext catalogue per locale
   content/cv.typ      the CV
   fonts/              the fonts Typst typesets the CV with
@@ -184,10 +188,11 @@ alone, so CSS, images and fonts are all served `immutable, max-age=1y`, and a st
 URL is a promise the build cannot keep. `favicon.ico` and `robots.txt` are exceptions
 because their URLs are a convention, not ours to choose. `cv.pdf` is one because its
 link gets pasted into application forms; nano-web serves a PDF for an hour, not a
-year. All three publish unhashed and unconditionally.
+year. The font is the last: the web kit names it with a hash in its query, which
+renews it as a hashed name would. All four publish unhashed and unconditionally.
 
 The stylesheet and the web app manifest name other assets, so both are rewritten
-before their own hash is taken; otherwise the font and the icons would also be fetched
+before their own hash is taken; otherwise the icons would also be fetched
 at a second, unhashed URL that is cached just as hard.
 
 The source locale is served at `/` and `/cv`; every other locale is prefixed

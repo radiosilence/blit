@@ -6,15 +6,15 @@ msgstr ""
 "Language: bo-CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: templates/layout.html:88
+#: templates/layout.html:13
 msgid "change language"
 msgstr "སྐད་རིགས་བརྗེ་བ།"
 
-#: templates/pages/index.html:13
+#: templates/pages/index.html:10
 msgid "github"
 msgstr "github"
 
-#: templates/pages/index.html:6
+#: templates/pages/index.html:5
 msgid "james cleveland"
 msgstr "ཇེམས་ཀི་ལིཝ་ལེནཌ་"
 
@@ -27,20 +27,24 @@ msgctxt "Locale dialog: the button that dismisses it"
 msgid "close"
 msgstr "སྒོ་རྒྱག"
 
-#: templates/pages/index.html:7
+#: templates/pages/index.html:6
 msgid "senior full stack engineer"
 msgstr "སིནིཡར་ཕུལ་སི་ཊེཀ་ ཨིན་ཇི་ནིཡར་"
 
-#: templates/pages/index.html:9
+#: templates/pages/index.html:8
 #, fuzzy
 msgid "cv-2026.08"
 msgstr "cv-2025.01"
 
-#: templates/pages/cv.html:20
+#: templates/pages/cv.html:6
 msgid "download as pdf"
 msgstr "PDF ཐོག་ཕབ་ལེན།"
 
-#: templates/pages/index.html:11
+#: templates/pages/index.html:9
 msgid "portfolio"
 msgstr ""
+
+#: templates/layout.html:62
+msgid "skip to content"
+msgstr "ནང་དོན་ལ་མཆོངས།"
 
