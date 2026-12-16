@@ -109,11 +109,11 @@ Explaining my thinking is part of the job. If I can't get an idea across, I don'
 enough yet, and explaining it clearly is how I get the best ideas out of other people, often better
 than mine.
 
-What I build in my own time is meant to free people from renting their music, their data, and their
-tools. Software that does that is useless if you have to be an engineer to use it, so I hold it to a
-very high standard and make it accessible to people who aren't technical. With
-#link("https://koan.rocks")[kōan], anyone can share their music collection from their own computer
-and play it on their phone, without paying for streaming or learning to run a server.
+I think technology should free people, and too much of it is built to extract value from them. What I
+make in my own time is free and open source, so people can own their music and their data instead of
+renting them. That only works if you don't have to be an engineer to use it, which is why I care so
+much about quality and UX. With #link("https://koan.rocks")[kōan], anyone can share their music
+collection from their own computer and play it on their phone.
 
 My recent projects are AI-assisted. Without experience, these tools make it easy to stop learning;
 with it, you know which questions to ask in order to get things built quickly and without a loss of
