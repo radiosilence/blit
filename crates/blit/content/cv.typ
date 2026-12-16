@@ -109,13 +109,17 @@ Explaining my thinking is part of the job. If I can't get an idea across, I don'
 enough yet, and explaining it clearly is how I get the best ideas out of other people, often better
 than mine.
 
+I grew up believing technology would free people, and that's something that takes continuous work -
+you can build something amazing that allows you to operate without renting everything, but unless
+it's intuitive and accessible, it will fail to emancipate them.
+
 My recent projects are AI-assisted. Without experience, these tools make it easy to stop learning;
 with it, you know which questions to ask in order to get things built quickly and without a loss of
 quality. I think the key is to become as exceptional at using AI to
 solve problems, as we were with characters on a screen and our raw brains, but retain the
 love and curiosity for the low-level mechanisms that underpin it all.
 
-I'm the person people come to when something needs doing properly.
+I'm the person people come to when something needs doing properly and with love.
 
 = Selected Work
 
