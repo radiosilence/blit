@@ -95,11 +95,13 @@ Key decisions:
   their references are rewritten before their own hash is taken. Tailwind is a
   `[[steps]]` entry writing `{assets}/style.css`, sdo's staging directory, so the
   rewrite has a fixed input.
-- sdo in `mise.toml` and the sando library in `Cargo.toml` follow the same minor
-  release; move both together.
+- sando's version is in three places that move together: sdo and the shared tasks'
+  tag in `mise.toml`, and the library in `Cargo.toml`.
 - Tailwind is the only JavaScript left — its compiler is TypeScript, and Oxide is
-  only the scanner. It arrives as a mise tool; `mise run build` links its typography
-  plugin into place so `@plugin` resolves without a `package.json`.
+  only the scanner. It arrives as a mise tool; the `plugins` step in `Sando.toml` links
+  its typography plugin into place so `@plugin` resolves without a `package.json`.
+- `dev`, `serve` and `build` are sando's shared tasks, included in `mise.toml`; only
+  blit's own tasks are in `mise-tasks/`.
 - Pages are written as directory indexes (`dist/cv/index.html`) because nano-web
   resolves `/cv` to `/cv/`. Don't put extensions on internal links.
 - Adding a page means `templates/pages/<name>.html`, a module in `src/pages/` with its

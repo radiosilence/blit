@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-#MISE description="Develop: every change shown in the open page, on 127.0.0.1:3000"
-#MISE depends=["plugins"]
-#
-# sdo runs the app behind a proxy and brings each change into the open page in place.
-# `sdo dev --addr` sets where it listens. Catalogues are synced by `i18n-sync` alone:
-# extraction runs cargo, which would contend with sdo's own build for cargo's lock.
-set -euo pipefail
-sdo dev

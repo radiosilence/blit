@@ -1,0 +1,1 @@
+- **`dev`, `serve` and `build` come from sando.** `mise.toml` includes the tasks sando shares with every site built on it, and linking the Tailwind typography plugin is a step in `Sando.toml`, so it happens however `sdo` is run.

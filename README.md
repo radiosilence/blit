@@ -83,7 +83,7 @@ answers `/healthz`.
 
 ```
 Sando.toml            the origin, the locales and their overrides, the fuzzy policy,
-                      the assets, the crawl's entries and the Tailwind step
+                      the assets, the crawl's entries and the steps that build the stylesheet
 crates/blit/
   build.rs            writes Sando.toml as constants (sando::build::configure)
   src/
