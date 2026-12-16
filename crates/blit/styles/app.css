@@ -38,6 +38,23 @@
   }
 }
 
+@layer components {
+  /* The page's column. The kit's `Head` lets the page reach under a phone's cutout, so
+   * held sideways its edges keep clear of it. */
+  .column {
+    @apply mx-auto w-full max-w-5xl;
+    --gutter: 1.25rem;
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+  }
+
+  @media (width >= 40rem) {
+    .column {
+      --gutter: 2.5rem;
+    }
+  }
+}
+
 /* The CV is a whole page rather than a description inside one, so its headings take
  * the kit's page scale over its `prose`, and its text is spaced for reading. */
 @layer components {
@@ -47,6 +64,14 @@
 
   .cv li + li {
     @apply mt-2;
+  }
+
+  .cv dt {
+    @apply mt-4 font-semibold;
+  }
+
+  .cv dd {
+    @apply ms-0 mt-1 ps-[2ch];
   }
 
   .cv h1 {

@@ -63,7 +63,7 @@
       The kit's bar by its class, since its component always leads with a wordmark:
       no rule, in the page's column, scrolling away with it.
     #}
-    <header class="topbar static mx-auto w-full max-w-5xl border-b-0 px-5 sm:px-10 print:hidden">
+    <header class="topbar column static border-b-0 print:hidden">
       {% block home %}{% endblock %}
       <nav class="-me-2 ms-auto flex flex-wrap justify-end sm:gap-x-2">
         {% block links %}{% endblock %}
@@ -76,10 +76,14 @@
       </nav>
     </header>
 
-    <main class="mx-auto w-full max-w-5xl px-5 sm:px-10">{% block content %}{% endblock %}</main>
+    <main class="column">{% block content %}{% endblock %}</main>
 
     {%- filter kit::wrap(kit::Sheet::new("locale-dialog", change_language).close(close_label)) %}
-      <ul class="m-0 grid list-none grid-cols-2 gap-x-4 p-0 sm:grid-cols-3">
+      {#
+        The list scrolls rather than the sheet: focus opens on the current locale, and
+        further down the list that would take the title and the close button with it.
+      #}
+      <ul class="-m-1 grid max-h-[calc(85dvh-8rem)] list-none grid-cols-2 gap-x-4 overflow-y-auto p-1 sm:grid-cols-3">
         {%- for option in locale_links %}
           <li class="min-w-0">
             <a
