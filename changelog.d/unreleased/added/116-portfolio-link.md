@@ -1,0 +1,1 @@
+- **The home page links radiosilence.dev.** blit.cc is the CV; radiosilence.dev shows the work it describes.

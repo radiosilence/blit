@@ -10,7 +10,7 @@ msgstr ""
 msgid "change language"
 msgstr "變更語言"
 
-#: templates/pages/index.html:11
+#: templates/pages/index.html:13
 msgid "github"
 msgstr "github"
 
@@ -36,7 +36,11 @@ msgstr "資深全端工程師"
 msgid "cv-2026.08"
 msgstr "履歷-2025.01"
 
-#: templates/pages/cv.html:21
+#: templates/pages/cv.html:20
 msgid "download as pdf"
 msgstr "下載 PDF"
+
+#: templates/pages/index.html:11
+msgid "portfolio"
+msgstr "作品集"
 
