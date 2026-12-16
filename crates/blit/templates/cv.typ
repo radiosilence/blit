@@ -18,7 +18,13 @@
 #let mid = rgb("#666666")
 #let faint = rgb("#9a9a9a")
 #let hair = rgb("#e4e4e4")
-#let logo = "../assets/logo.png"
+// The page's logo, without the Askama comment above the drawing and in brand red,
+// since nothing here gives `currentColor` a value.
+#let logo = {
+  let source = read("logo.svg")
+  let drawing = source.slice(source.position("<svg"))
+  bytes(drawing.replace("currentColor", brand.to-hex()))
+}
 
 #let html-or(html, paged) = context if target() == "html" { html() } else { paged }
 
@@ -105,7 +111,7 @@
     grid(
       columns: (height, 1fr),
       column-gutter: gutter,
-      image(logo, height: height, alt: "blit.cc logo"),
+      image(logo, format: "svg", height: height, alt: "blit.cc logo"),
       lines(100%),
     )
   })),
@@ -124,7 +130,7 @@
     background: place(top, rect(width: 100%, height: 2.4mm, fill: brand)),
     // The logo again from the second page, small, in the top corner.
     header: context if here().page() > 1 {
-      align(right, image(logo, width: 6mm, alt: "blit.cc logo"))
+      align(right, image(logo, format: "svg", width: 6mm, alt: "blit.cc logo"))
     },
     header-ascent: 35%,
   )
