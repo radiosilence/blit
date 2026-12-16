@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#MISE description="Fail when the catalogues lack a change to the templates' messages"
+#
+# An unsynced message is served in English in every locale, which nothing else
+# reports. Syncs the catalogues, so a failure leaves the fix in the working tree.
+# `#:` lines are ignored: they give line numbers, which any template edit moves.
+set -euo pipefail
+before=$(mktemp -d)
+trap 'rm -rf "$before"' EXIT
+cp -R crates/blit/locales "$before/locales"
+mise run i18n-sync
+if ! diff -r -I '^#:' "$before/locales" crates/blit/locales; then
+    echo "The catalogues were out of date. Commit what \`mise run i18n-sync\` changed." >&2
+    exit 1
+fi

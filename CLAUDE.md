@@ -11,6 +11,7 @@ mise run build        # sdo build: Tailwind, the hashed assets, then the crawl i
 mise run check        # clippy, rustfmt, tests, actionlint and the changelog
 mise run ci           # Everything CI checks: check, audit, then build
 mise run i18n-sync    # Extract messages from the templates into every catalogue
+mise run i18n-check   # Fail when the catalogues lack a change to the templates' messages
 mise run docker:build # Build the site, then the container image (PUSH=true to push)
 mise run clean        # Drop dist/ and target/
 ```
@@ -94,9 +95,8 @@ Key decisions:
   their references are rewritten before their own hash is taken. Tailwind is a
   `[[steps]]` entry writing `{assets}/style.css`, sdo's staging directory, so the
   rewrite has a fixed input.
-- `mise.toml` installs the latest sdo, and `Cargo.toml` takes the sando library from
-  crates.io; when sando has a new release, move the library and the
-  tasks' tag in `mise.toml` to it together.
+- sando's version is in three places that move together: sdo and the shared tasks'
+  tag in `mise.toml`, and the library in `Cargo.toml`.
 - Tailwind is the only JavaScript left — its compiler is TypeScript, and Oxide is
   only the scanner. It arrives as a mise tool; the `plugins` step in `Sando.toml` links
   its typography plugin into place so `@plugin` resolves without a `package.json`.

@@ -13,9 +13,10 @@ rust = { version = "latest", components = "rustfmt,clippy" }
 # next to the stylesheet, so a step in Sando.toml links it into place from here.
 "npm:@tailwindcss/typography" = "0.5.20"
 # sdo builds the site (`mise run build`) and serves it in development (`mise run dev`).
-# Cargo.toml takes the sando library from the same minor release. Our own tool, so
-# mise's wait before installing a new release is off.
-"github:radiosilence/sando" = { version = "latest", minimum_release_age = "0" }
+# The library in Cargo.toml and the tasks' tag below are at the same release; move all
+# three together. Not `latest`, which an older release already installed satisfies.
+# Our own tool, so mise's wait before installing a new release is off.
+"github:radiosilence/sando" = { version = "0.5.1", minimum_release_age = "0" }
 # Used by the deploy recipe; pinned here so CI gets them from the same place as a laptop.
 gh = "latest"
 # Installs the pre-commit hook in lefthook.yml (`mise run setup:hooks`).
@@ -42,8 +43,8 @@ PLATFORMS = "linux/amd64,linux/arm64"
 experimental = true
 
 # Tasks shared by radiosilence's repositories, from repo-tools' main, and those of a
-# site on sando (`dev`, `serve`, `build`), from the release Cargo.toml asks for; this repository's own come
-# after, so one of the same name wins.
+# site on sando (`dev`, `serve`, `build`), from the sando release above; this
+# repository's own come after, so one of the same name wins.
 [task_config]
 includes = [
     "git::https://github.com/radiosilence/repo-tools.git//tasks?ref=main",

@@ -1,0 +1,1 @@
+- **CI runs the tests and the format check again.** Since the recipes became mise tasks, the Rust job passed their names to `lint` as arguments and ran clippy alone. It also runs `mise run i18n-check`, new here, which fails when a change to the templates' messages has not reached the catalogues.
