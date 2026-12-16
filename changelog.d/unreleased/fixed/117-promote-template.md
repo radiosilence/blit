@@ -1,0 +1,1 @@
+- **Images are published from main again.** `docker:promote` kept just's doubled braces in a Docker template when the recipes became mise tasks, so every run failed before tagging an image to deploy.

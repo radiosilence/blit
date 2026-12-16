@@ -23,7 +23,7 @@ attempt() {
     return 1
 }
 read_tag() {
-    if docker buildx imagetools inspect "$image:latest" --format '{{{{json .Image}}' > "$tmp/tag.json" 2> "$tmp/tag.err"; then
+    if docker buildx imagetools inspect "$image:latest" --format '{{json .Image}}' > "$tmp/tag.json" 2> "$tmp/tag.err"; then
         held=$(jq -r '[.. | objects | .config.Labels?["org.opencontainers.image.revision"]? // empty][0] // empty' "$tmp/tag.json")
     elif grep -qF "$image:latest: not found" "$tmp/tag.err"; then
         held=
