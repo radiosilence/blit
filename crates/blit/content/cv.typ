@@ -109,10 +109,9 @@ Explaining my thinking is part of the job. If I can't get an idea across, I don'
 enough yet, and explaining it clearly is how I get the best ideas out of other people, often better
 than mine.
 
-I think technology should free people, and too much of it is built to extract value from them. What I
-make in my own time is free and open source, so people can own their music and their data instead of
-renting them. That only works if you don't have to be an engineer to use it, which is why I care so
-much about quality and UX.
+I grew up believing technology would free people, and that's something that takes continuous work -
+you can build something amazing that allows you to operate without renting everything, but unless
+it's intuitive and accessible, it will fail to emancipate them.
 
 My recent projects are AI-assisted. Without experience, these tools make it easy to stop learning;
 with it, you know which questions to ask in order to get things built quickly and without a loss of
