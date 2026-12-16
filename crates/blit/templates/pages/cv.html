@@ -1,7 +1,7 @@
 {% extends "layout.html" %}
 {% block content %}
   <div class="mt-6 mb-8 flex items-end justify-between gap-4 sm:mt-12">
-    <div class="text-brand size-32 flex-none">{% include "logo.svg" %}</div>
+    <a href="{{ urls.home }}" class="size-32 flex-none">{% include "logo.svg" %}</a>
     {{
         kit::Button::bordered(__("download as pdf").to_string())
             .href(crate::routes::CV_PDF)

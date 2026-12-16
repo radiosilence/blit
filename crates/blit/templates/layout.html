@@ -59,19 +59,15 @@
   </head>
 
   <body>
-    {# No rule and not stuck to the top: it scrolls away with the page. #}
-    {%-
-        filter kit::wrap(
-            kit::TopBar::new("blit.cc", urls.home).class("static border-b-0 print:hidden"),
-        )
-    %}
+    {# The kit's bar by its class: its component always leads with a wordmark. #}
+    <header class="topbar static justify-end border-b-0 print:hidden">
       {{
           kit::Button::quiet(locale)
               .opens("locale-dialog")
               .class("normal-case")
               .attr("title", change_language)
       }}
-    {%- endfilter %}
+    </header>
 
     <main class="mx-auto w-full max-w-5xl px-5 sm:px-10">{% block content %}{% endblock %}</main>
 
