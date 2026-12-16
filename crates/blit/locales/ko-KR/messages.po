@@ -10,7 +10,7 @@ msgstr ""
 msgid "change language"
 msgstr "언어 변경"
 
-#: templates/pages/index.html:10
+#: templates/pages/cv.html:5 templates/pages/index.html:10
 msgid "github"
 msgstr "github"
 
@@ -36,11 +36,11 @@ msgstr "시니어 풀스택 엔지니어"
 msgid "cv-2026.08"
 msgstr "cv-2025.01"
 
-#: templates/pages/cv.html:6
+#: templates/pages/cv.html:9
 msgid "download as pdf"
 msgstr "PDF로 다운로드"
 
-#: templates/pages/index.html:9
+#: templates/pages/cv.html:4 templates/pages/index.html:9
 msgid "portfolio"
 msgstr "포트폴리오"
 

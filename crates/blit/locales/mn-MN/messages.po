@@ -10,7 +10,7 @@ msgstr ""
 msgid "change language"
 msgstr "хэл солих"
 
-#: templates/pages/index.html:10
+#: templates/pages/cv.html:5 templates/pages/index.html:10
 msgid "github"
 msgstr "github"
 
@@ -36,11 +36,11 @@ msgstr "ахлах фулл стэк инженер"
 msgid "cv-2026.08"
 msgstr "cv-2025.01"
 
-#: templates/pages/cv.html:6
+#: templates/pages/cv.html:9
 msgid "download as pdf"
 msgstr "pdf-ээр татах"
 
-#: templates/pages/index.html:9
+#: templates/pages/cv.html:4 templates/pages/index.html:9
 msgid "portfolio"
 msgstr ""
 

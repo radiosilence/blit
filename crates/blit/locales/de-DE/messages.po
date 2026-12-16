@@ -10,7 +10,7 @@ msgstr ""
 msgid "change language"
 msgstr "sprache ändern"
 
-#: templates/pages/index.html:10
+#: templates/pages/cv.html:5 templates/pages/index.html:10
 msgid "github"
 msgstr "github"
 
@@ -36,11 +36,11 @@ msgstr "senior full stack entwickler"
 msgid "cv-2026.08"
 msgstr "lebenslauf-2025.01"
 
-#: templates/pages/cv.html:6
+#: templates/pages/cv.html:9
 msgid "download as pdf"
 msgstr "als pdf herunterladen"
 
-#: templates/pages/index.html:9
+#: templates/pages/cv.html:4 templates/pages/index.html:9
 msgid "portfolio"
 msgstr "portfolio"
 
