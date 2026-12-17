@@ -61,9 +61,9 @@
   <body>
     {#
       The kit's bar by its class, since its component always leads with a wordmark:
-      no rule, in the page's column, scrolling away with it.
+      in the page's column, scrolling away with it. Positioned, since its frost fills it.
     #}
-    <header class="topbar column static border-b-0 print:hidden">
+    <header class="topbar column relative print:hidden">
       {% block home %}{% endblock %}
       <nav class="-me-2 ms-auto flex flex-wrap justify-end sm:gap-x-2">
         {% block links %}{% endblock %}
@@ -83,7 +83,7 @@
         The list scrolls rather than the sheet: focus opens on the current locale, and
         further down the list that would take the title and the close button with it.
       #}
-      <ul class="-m-1 grid max-h-[calc(85dvh-8rem)] list-none grid-cols-2 gap-x-4 overflow-y-auto p-1 sm:grid-cols-3">
+      <ul class="-m-1 grid max-h-[calc(80dvh-8rem)] list-none grid-cols-2 gap-x-4 overflow-y-auto p-1 sm:grid-cols-3">
         {%- for option in locale_links %}
           <li class="min-w-0">
             <a
