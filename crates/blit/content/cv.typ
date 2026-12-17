@@ -349,7 +349,7 @@ anyone with the curiosity to look.
     url: "https://radiosilence.dev/work/dither",
     lang: "Rust",
     source: "https://github.com/radiosilence/dither",
-  )[image hosting service and app designed for minimalism, viewing experience and image quality.
+  )[image and video hosting service and app designed for minimalism, viewing experience and image quality.
     What it serves is rebuilt from an allowlist, so links never give away location or camera data;
     sandboxed workers convert video, and the pages are server-rendered HTML.]
 - #project(
