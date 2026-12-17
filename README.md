@@ -40,7 +40,7 @@ build script derives each locale's endonym, place and direction from ICU4X, and
   compile time — a field a template names but the struct lacks fails `cargo build`
 - [askama_gettext](https://github.com/radiosilence/askama-gettext) handles the messages: `__`/`__p`/`__n` in the template,
   extraction through Askama's own parser, plural selection from CLDR
-- [koan-kit-web](https://ui.koan.rocks), the kōan web kit, for the components, the
+- [koan-kit-web](https://kit.koan.rocks/web/), the kōan web kit, for the components, the
   stylesheet and Geist Mono, in this site's colours
 - [TailwindCSS](https://tailwindcss.com) v4
 - [Typst](https://typst.app), as a library, typesets the CV into both `/cv` and

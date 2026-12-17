@@ -9,7 +9,7 @@ askama_gettext.workspace = true
 sando = { workspace = true, features = ["assets", "listener"] }
 anyhow = "1"
 # The components, and in its source the stylesheet they are drawn with.
-koan-kit-web = "0.19"
+koan-kit-web = "0.22"
 axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] }
 tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
 tower = { version = "0.5.3", features = ["limit", "load-shed", "util"] }

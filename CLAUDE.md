@@ -40,7 +40,7 @@ receives HTML, CSS and a font, nothing else.
   and `pages/`), bound to a struct at compile time
 - **i18n**: [askama_gettext](https://github.com/radiosilence/askama-gettext) — plain gettext `.po`, 36 locales, CLDR plurals
 - **Content**: `crates/blit/content/cv.typ`, the CV in Typst
-- **Styling**: [koan-kit-web](https://ui.koan.rocks), the kōan web kit: its askama
+- **Styling**: [koan-kit-web](https://kit.koan.rocks/web/), the kōan web kit: its askama
   components in the templates, its stylesheet (and Geist Mono) compiled by the
   TailwindCSS v4 CLI. `styles/app.css` overrides the kit's colour tokens with the
   site's and sizes the CV's headings; nothing else restyles the kit
