@@ -1,0 +1,1 @@
+- **The CV says what dïther is designed for.** Its entry leads with that, as radiosilence.dev does.
