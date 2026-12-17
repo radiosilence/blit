@@ -345,6 +345,14 @@ anyone with the curiosity to look.
     UI and a server; per-output room correction, DLNA, playback handed between devices, and full
     OpenSubsonic compatibility.]
 - #project(
+    name: "dïther",
+    url: "https://radiosilence.dev/work/dither",
+    lang: "Rust",
+    source: "https://github.com/radiosilence/dither",
+  )[image and video host with iPhone and Mac apps. What it serves is rebuilt from an allowlist, so
+    links never give away location or camera data; sandboxed workers convert video, and the pages are
+    server-rendered HTML.]
+- #project(
     name: "GrogLog",
     url: "https://groglog.io",
     lang: "Rust/Swift/Kotlin",
