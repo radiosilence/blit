@@ -1,1 +1,0 @@
-- **The CV lists dïther.** It is among the projects, linked to its page on radiosilence.dev and to its source.
