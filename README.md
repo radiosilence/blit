@@ -304,8 +304,11 @@ commit whose run passed) and sets one flag per domain:
 | -------- | ----- | --- |
 | `rust`   | in `crates/blit/`, the `src/`, `templates/`, `content/`, `fonts/`, `locales/`, `assets/` and `Cargo.toml`, which the server tests load; `Cargo.*`, `mise-tasks/`, `mise.toml` | Rust |
 | `site`   | the above and the rest of `crates/` | Site |
-| `docker` | `Dockerfile`, `mise-tasks/`, `mise.toml` on a pull request; on main, also anything in `site` | Container image |
+| `docker` | `Dockerfile` and anything in `site` | Container image |
 | `deps`   | `Cargo.*`, `crates/*/Cargo.toml`, `deny.toml`, `mise-tasks/`, `mise.toml` | Audit |
+
+A pull request is for review and runs only Rust, Changelog and the workflow lint; the site, the
+image and the audit run on main, and nothing deploys until they pass.
 
 Markdown outside `crates/blit/content/` is documentation and counts for nothing; a change under
 `.github/` and a manual run count for everything. A job whose domain is untouched is

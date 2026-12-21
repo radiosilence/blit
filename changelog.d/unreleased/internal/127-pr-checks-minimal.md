@@ -1,0 +1,1 @@
+- **Pull requests skip the audit and builds.** Pull requests run formatting, lint and tests; the security audit, the site build and the container image run on `main`.
