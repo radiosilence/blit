@@ -107,17 +107,20 @@ jobs:
             touches '^Cargo\.(toml|lock)$|^crates/[^/]+/Cargo\.toml$|^deny\.toml$|^mise-tasks/|^mise\.toml$'"$github" || deps=false
             # Everything `mise run build` reads to write dist/.
             touches '^crates/|^Sando\.toml$|^Cargo\.(toml|lock)$|^mise-tasks/|^mise\.toml$'"$github" || site=false
-            # The image is dist/ on nano-web. A pull request builds it only when
-            # the recipe changed (the Dockerfile, or the recipes and tools that
-            # run it), since the site job already proves dist/ builds; main
-            # whenever dist/ did, since CD ships it.
-            if [ "$EVENT" = "pull_request" ] || [ "$site" = false ]; then
+            # The image is dist/ on nano-web, built whenever dist/ is, since CD
+            # ships it, and when its own recipe changed.
+            if [ "$site" = false ]; then
               touches '^Dockerfile$|^mise-tasks/|^mise\.toml$'"$github" || docker=false
             fi
             # The image is built from dist/, so building it builds the site.
             if [ "$docker" = true ]; then
               site=true
             fi
+          fi
+          # A pull request is for review: it lints and tests, and the site, the
+          # image and the audit run on main, which deploys only once they pass.
+          if [ "$EVENT" = "pull_request" ]; then
+            site=false docker=false deps=false
           fi
           {
             echo "rust=$rust"
@@ -204,8 +207,8 @@ jobs:
           if-no-files-found: error
           # The image ships all of dist/, dotfiles included.
           include-hidden-files: true
-      # The CV as it will ship, on its own so a reviewer can open it from the run
-      # rather than unpacking the whole site.
+      # The CV as it will ship, on its own so it can be opened from the run
+      # without unpacking the whole site.
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: cv-pdf
@@ -213,10 +216,9 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-  # dist/ on nano-web, for both architectures. A pull request builds it to
-  # prove the recipe. Main pushes it under the full commit SHA in parallel with
-  # the other checks; nothing deploys that tag, and CD moves the tags the
-  # deployment reads onto it only once `Checks` has passed.
+  # dist/ on nano-web, for both architectures. Main pushes it under the full
+  # commit SHA in parallel with the other checks; nothing deploys that tag, and
+  # CD moves the tags the deployment reads onto it only once `Checks` has passed.
   container:
     name: Container image
     runs-on: ubuntu-latest
