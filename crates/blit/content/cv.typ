@@ -125,7 +125,7 @@ I'm the person people come to when something needs doing properly and with love.
 = Selected Work
 
 - *#link(<fresha>)[Moved Fresha's reviews out of the monolith]* with the marketplace live the whole
-  time, which meant moving 90M rows without any downtime, into an Elixir service I'd designed that now
+  time, so 90M rows had to go across without any downtime. The Elixir service I designed for it now
   serves 157M requests a week.
 - *#link(<engineerbetter>)[Convinced Microsoft to change Azure Policy.]* Credit Suisse needed a
   compliance check it couldn't do yet, so I went and made the case in person, and a few weeks later
@@ -211,8 +211,8 @@ I'm the person people come to when something needs doing properly and with love.
 )[
   Apolitical were moving to a new architecture, so I built new features in Next.js and APIs in
   NestJS, whilst keeping the existing React frontends and Express microservices running until the
-  move was done. I also tracked down performance problems in services on Kubernetes, and extended
-  the GitHub Actions pipelines.
+  move was done. On the platform side, I tracked down performance problems in services on
+  Kubernetes, and extended the GitHub Actions pipelines.
 ]
 
 #job(
@@ -244,9 +244,9 @@ I'm the person people come to when something needs doing properly and with love.
   deployments across estates too large to go through by hand, and a lot of CI in Concourse, GitHub
   Actions and GitLab, which at that scale is a complex system of its own.
 
-  I also implemented Cloud Security Posture Management for several clients. Credit Suisse needed a
-  check that Azure Policy couldn't do yet, so I visited the Microsoft office in Paddington and
-  (successfully) convinced them to add it. Between clients I contributed to Kubernetes External
+  For several clients I implemented Cloud Security Posture Management, which in Credit Suisse's case
+  meant visiting the Microsoft office in Paddington in order to (successfully) convince them to add
+  a check that Azure Policy couldn't do yet. Between clients I contributed to Kubernetes External
   Secrets Operator, mostly by pairing with less experienced engineers and helping them find their
   feet.
 ]
@@ -308,9 +308,9 @@ I'm the person people come to when something needs doing properly and with love.
   implemented it with native modules in Java and Swift, and had to do some work to make the iOS side
   thread safe (using Grand Central Dispatch).
 
-  I also built several other projects from scratch, the main ones being some internal curation tools
-  using MobX-State-Tree and Vite, and a statically generated e-commerce and account site in Astro,
-  which was very new at the time.
+  I built several other projects there from scratch too, the main ones being some internal curation
+  tools using MobX-State-Tree and Vite, and a statically generated e-commerce and account site in
+  Astro, which was very new at the time.
 ]
 
 #job(
@@ -369,8 +369,8 @@ It's all open source, so have a look around.
     url: "https://koan.rocks",
     lang: "Rust/Swift/Kotlin",
     source: "https://github.com/radiosilence/koan",
-  )[a music player and server for your own collection, that you don't have to be technical to use. You
-    share your library from your computer, scan a QR code, and it's on your phone. It has EQ and room
+  )[a music player and server for your own collection, and you don't have to be technical to use it.
+    You share your library from your computer, scan a QR code, and it's on your phone. It has EQ and room
     correction for each output, DLNA, and playback you can move between devices, all on one Rust core,
     and it stays compatible with OpenSubsonic so that everyone plays nicely together.]
 - #project(
@@ -403,7 +403,7 @@ It's all open source, so have a look around.
 - #project(name: "watchwoman", url: "https://github.com/radiosilence/watchwoman", lang: "Rust")[
     a drop-in watchman replacement that doesn't eat your RAM.]
 - #project(name: "blit.cc", url: "https://github.com/radiosilence/blit", lang: "Rust")[this site, in 36
-    locales. It's a Rust server that gets crawled into static files, so all the browser gets is HTML,
+    locales. It's a Rust server that's crawled into static files, so all the browser gets is HTML,
     CSS and a font, and the CV's page and its PDF are typeset from the same file. The tooling I wrote for
     it has since become its own projects, #link("https://github.com/radiosilence/sando")[sandō] and
     #link("https://github.com/radiosilence/askama-gettext")[askama-gettext].]
