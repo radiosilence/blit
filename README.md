@@ -237,7 +237,8 @@ branching on `target()`:
 - Skills are a terms list, and the PDF's keywords come from the same arrays.
 - On paper a role and a list item each stay on one page, and a section starts only
   where its opening fits under the title, so an edit cannot strand a heading at the
-  foot of a page. A role longer than a page breaks between its list items instead.
+  foot of a page. A role longer than a page breaks between its list items instead,
+  with its title still beside the first.
 
 Any warning from either compile fails the build, because each one is content that
 one target dropped or set wrongly: an element HTML export ignores, a font that

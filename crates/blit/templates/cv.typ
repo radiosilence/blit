@@ -69,10 +69,14 @@
     block(breakable: measure(width: page.width, role).height > page.height, width: 100%, role)
   })))
   let head = heading(level: 2, [#role#if org != none [, #org]#if from != none { dates(span(from, to)) }])
-  if label == none { head } else [#head#label]
-  if about != none { par(small(about)) }
-  if note != none { par(small(note)) }
-  if skills.len() > 0 { par(emph[Key Skills: #skills.join(", ")]) }
+  let lead = {
+    if label == none { head } else [#head#label]
+    if about != none { par(small(about)) }
+    if note != none { par(small(note)) }
+    if skills.len() > 0 { par(emph[Key Skills: #skills.join(", ")]) }
+  }
+  // In a role that does break, this still stays with the start of the text.
+  html-or(() => lead, block(sticky: true, below: 1em, lead))
   body
 }
 
