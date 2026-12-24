@@ -235,6 +235,9 @@ branching on `target()`:
 - `project(..)` is an open source entry; `stars: 240` reads "240+★" on the page and
   "240+ stars" on paper, where Geist Mono has no star.
 - Skills are a terms list, and the PDF's keywords come from the same arrays.
+- On paper a role and a list item each stay on one page, and a section starts only
+  where its opening fits under the title, so an edit cannot strand a heading at the
+  foot of a page. A role longer than a page breaks between its list items instead.
 
 Any warning from either compile fails the build, because each one is content that
 one target dropped or set wrongly: an element HTML export ignores, a font that

@@ -1,0 +1,1 @@
+- **The CV's PDF no longer breaks in the middle of a role.** A role or a bullet point moves to the next page whole, and a section starts only where its opening fits under the title. Fresha's heading used to end the first page, with its skills and bullet points on the second.

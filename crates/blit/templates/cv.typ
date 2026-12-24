@@ -63,15 +63,16 @@
   body,
 ) = {
   assert(from != none or to == auto, message: "job: `to` without `from`")
+  // On paper a role stays on one page, unless it is longer than one, and is
+  // spaced from the last as its heading would be.
+  show: role => html-or(() => role, block(above: 2.3em, layout(page => {
+    block(breakable: measure(width: page.width, role).height > page.height, width: 100%, role)
+  })))
   let head = heading(level: 2, [#role#if org != none [, #org]#if from != none { dates(span(from, to)) }])
   if label == none { head } else [#head#label]
   if about != none { par(small(about)) }
   if note != none { par(small(note)) }
-  if skills.len() > 0 {
-    let skills = par(emph[Key Skills: #skills.join(", ")])
-    // Kept with what follows, so that a page never ends between a role and its text.
-    html-or(() => skills, block(sticky: true, skills))
-  }
+  if skills.len() > 0 { par(emph[Key Skills: #skills.join(", ")]) }
   body
 }
 
@@ -146,6 +147,8 @@
     body-indent: 0.9em,
     spacing: 1em,
   )
+  // A page never ends partway through a list item.
+  show list.item: it => if it.body.func() == block { it } else { list.item(block(breakable: false, it.body)) }
   set terms(separator: [: ], hanging-indent: 0pt, spacing: 1.25em)
 
   // Only links that leave the CV look like links. One to a role reads as the
@@ -173,22 +176,29 @@
 
   // The title, then a hairline running out from it to the margin, starting in
   // brand red: one row, no space spent beside it.
-  show heading.where(level: 1): it => block(
-    above: 3em,
-    below: 1.5em,
-    sticky: true,
-    width: 100%,
-    grid(
-      columns: (auto, 1fr),
-      column-gutter: 4mm,
-      align: horizon,
-      text(size: 15pt, weight: "thin", tracking: -0.01em, lower(it.body)),
-      box(width: 100%, {
-        line(length: 100%, stroke: 0.5pt + hair)
-        place(top + left, line(length: 12mm, stroke: 1pt + brand))
-      }),
-    ),
-  )
+  show heading.where(level: 1): it => {
+    // A section starts only where there is room for its opening under the title:
+    // an empty block claims the room, then the title goes back to the top of it.
+    let room = 45mm
+    block(above: 3em, below: 0pt, height: room, breakable: false)
+    v(-room)
+    block(
+      above: 0pt,
+      below: 1.5em,
+      sticky: true,
+      width: 100%,
+      grid(
+        columns: (auto, 1fr),
+        column-gutter: 4mm,
+        align: horizon,
+        text(size: 15pt, weight: "thin", tracking: -0.01em, lower(it.body)),
+        box(width: 100%, {
+          line(length: 100%, stroke: 0.5pt + hair)
+          place(top + left, line(length: 12mm, stroke: 1pt + brand))
+        }),
+      ),
+    )
+  }
 
   show heading.where(level: 2): it => block(
     above: 2.3em,
