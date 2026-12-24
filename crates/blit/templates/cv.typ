@@ -67,7 +67,11 @@
   if label == none { head } else [#head#label]
   if about != none { par(small(about)) }
   if note != none { par(small(note)) }
-  if skills.len() > 0 { par(emph[Key Skills: #skills.join(", ")]) }
+  if skills.len() > 0 {
+    let skills = par(emph[Key Skills: #skills.join(", ")])
+    // Kept with what follows, so that a page never ends between a role and its text.
+    html-or(() => skills, block(sticky: true, skills))
+  }
   body
 }
 
