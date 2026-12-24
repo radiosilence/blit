@@ -142,6 +142,8 @@
     body-indent: 0.9em,
     spacing: 1em,
   )
+  // Paragraphs within an item are no further apart than the items.
+  show list: set par(spacing: 1em)
   set terms(separator: [: ], hanging-indent: 0pt, spacing: 1.25em)
 
   // Only links that leave the CV look like links. One to a role reads as the
@@ -153,6 +155,8 @@
   show strong: set text(fill: rgb("#1a1a1a"))
   show emph: set text(fill: mid)
   show raw: set text(font: mono, size: size)
+  // A line may otherwise end between the pluses.
+  show "C++": box
 
   show title: it => block(
     below: 0.75 * size,
