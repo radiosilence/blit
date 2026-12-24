@@ -1,3 +1,5 @@
+<img alt="" src="docs/logo.svg" width="96">
+
 # blit.cc personal site
 
 ![CI/CD](https://github.com/radiosilence/blit/actions/workflows/ci-cd.yml/badge.svg)
