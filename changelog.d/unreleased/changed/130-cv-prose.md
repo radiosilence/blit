@@ -1,0 +1,1 @@
+- **The CV's roles and projects are written as prose again.** Successive automated passes had condensed them into bullets and fragments. They now follow the wording of the hand-written CVs from 2020 to 2024, which also corrects the Superbike Factory entry: the drivers paid the customer, and did not take a payment.

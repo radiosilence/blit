@@ -124,18 +124,18 @@ I'm the person people come to when something needs doing properly and with love.
 
 = Selected Work
 
-- *#link(<fresha>)[Moved Fresha's reviews out of its monolith with the marketplace live.]* 90M
-  rows migrated with no downtime into an Elixir service I designed, which now serves 157M requests
-  a week.
-- *#link(<engineerbetter>)[Got Microsoft to change Azure Policy.]* It couldn't express a
-  compliance check Credit Suisse's cloud security tooling needed, so I went to Microsoft and made
-  the case. A few weeks later it could, for my client and everyone else.
-- *#link(<contributed>)[Fixed a security hole in pip.]* In 2013 it fetched packages over plain
-  HTTP and verified nothing. I wrote the SSL certificate verification patch, which shipped in pip
-  1.3 as the fix for CVE-2013-1629 with me credited in the release notes.
-- *Built #link("https://koan.rocks")[kōan]*, a music player and server: one Rust core linked
-  directly into native apps for iOS, macOS and Android, a terminal UI and a server, with room
-  correction, DLNA and playback handed between devices.
+- *#link(<fresha>)[Moved Fresha's reviews out of the monolith]* with the marketplace live the whole
+  time, which meant moving 90M rows without any downtime, into an Elixir service I'd designed that now
+  serves 157M requests a week.
+- *#link(<engineerbetter>)[Convinced Microsoft to change Azure Policy.]* Credit Suisse needed a
+  compliance check it couldn't do yet, so I went and made the case in person, and a few weeks later
+  everyone on Azure had it.
+- *#link(<contributed>)[I'm the original reason pip validates HTTPS certificates.]* I wrote the patch
+  for it in 2013, which shipped in pip 1.3 as the fix for CVE-2013-1629, and they thanked me in the
+  release notes.
+- *Built #link("https://koan.rocks")[kōan]*, my dream music player, after 25 years of messing about
+  with music and being annoyed with pretty much everything else. It has native apps for macOS, Linux,
+  iOS, Android and Apple TV, and a server so you can take your own collection with you.
 
 = Recent Work
 
@@ -164,25 +164,33 @@ I'm the person people come to when something needs doing properly and with love.
     "Kubernetes",
   ),
 )[
-  - *Designed and led the service that took reviews out of Fresha's monolith.* Ratings decide
-    where a venue ranks, so this is some of the company's most important data. Elixir with its own
-    Postgres and a denormalised schema so aggregates, facets and sorts never join across domains;
-    gRPC for other services; GraphQL with cost limits, field-level redaction and nullable roots for
-    the apps; an outbox to Kafka feeding marketplace ranking. Moved 90M rows with no downtime and
-    every stage reversible, using a resumable migration tool I wrote that throttles on the
-    database's own health. Agreed the new boundary with the ten teams that depended on it, owned
-    delivery across web, iOS, Android and backend, and took reads from a 5% canary to 100% in two
-    days. It now serves 157M requests a week.
-  - *Rebuilt consumer search* across the web app, gateway and search service, then retired the old
-    one: autocomplete, search history as its own service, and server-side map clustering streamed
-    as you pan. Around 119M requests a week.
-  - *Built AI review replies end to end*, a paid feature for businesses: replies generated in the
-    business's own voice, moderation, scheduled publishing, billing and the UI.
-  - *Shipped Loyalty*, Fresha's largest consumer release at the time (points, tiers and wallet,
-    schema to UI), while learning Elixir.
-  - *Helped shape the organisation's approach to supply chain security*, hardened the shared
-    Elixir libraries, mentored engineers, and built an internal Claude plugin marketplace,
-    including a skill that takes a ticket to an opened pull request.
+  - *Took reviews out of the monolith and into their own service*, which I designed and led. Ratings
+    decide where a venue ranks, so this is some of the most important data in the company, and
+    agreeing the new boundary with the ten teams who depended on it was a big part of the job. It's
+    written in Elixir with its own Postgres, and I denormalised the schema so that aggregates,
+    facets and sorting never have to join across domains. Other services talk to it over gRPC, the
+    apps use GraphQL with cost limits and field-level redaction, and an outbox sends changes to
+    Kafka for the marketplace ranking.
+
+    We moved 90M rows with no downtime, and every stage could be reversed. I wrote the migration
+    tool for it, which picks up where it left off if it's stopped, and backs off when the database
+    is struggling. I owned delivery across web, iOS, Android and backend, and we took reads from a
+    5% canary to 100% in two days (with me on the pager). The service now handles 157M requests a
+    week.
+  - *Rebuilt consumer search* across the web app, the gateway and the search service, including
+    autocomplete, search history as its own service, and map clustering on the server that streams
+    in as you pan around. The new one gets around 119M requests a week, and I got to delete the old
+    one.
+  - *Built AI review replies*, a paid feature that writes replies in the business's own voice. I did
+    the whole thing, from generation and moderation through to scheduled publishing, billing and the
+    UI.
+  - *Shipped Loyalty*, which was my first project and Fresha's largest consumer release at the time.
+    I worked on points, tiers and the wallet, from the schema through to the UI, and learned Elixir
+    along the way.
+  - *Contributed a lot to how the organisation thinks about supply chain attacks*, and how to reduce
+    the threat of them. I've also hardened the shared Elixir libraries, mentored other engineers,
+    and built an internal Claude plugin marketplace, including a skill that takes a ticket all the
+    way to an open pull request.
 ]
 
 #job(
@@ -201,10 +209,10 @@ I'm the person people come to when something needs doing properly and with love.
     "GitHub Actions",
   ),
 )[
-  - Built Next.js features and NestJS APIs for a move to a new architecture, and kept the existing
-    React frontends and Express microservices running until the move was done.
-  - Debugged performance problems in services on Kubernetes and extended the GitHub Actions
-    pipelines.
+  Apolitical were moving to a new architecture, so I built new features in Next.js and APIs in
+  NestJS, whilst keeping the existing React frontends and Express microservices running until the
+  move was done. I also tracked down performance problems in services on Kubernetes, and extended
+  the GitHub Actions pipelines.
 ]
 
 #job(
@@ -227,18 +235,20 @@ I'm the person people come to when something needs doing properly and with love.
     "BOSH",
   ),
 )[
-  - Consultancy moving enterprises onto continuous deployment and cloud platforms; I joined to
-    broaden from frontend into infrastructure. Made large estates declarative and reproducible,
-    favouring resistance to drift over strict GitOps where the two disagreed.
-  - Wrote Kubernetes controllers in Go, and CI in Concourse, GitHub Actions and GitLab for estates
-    where the pipeline is a large system of its own.
-  - Implemented Cloud Security Posture Management for several clients. When Azure Policy couldn't
-    express a check Credit Suisse needed, I made the case at Microsoft's Paddington office and
-    they added it.
-  - Wrote Python tooling to audit code and deployments across estates too large to inspect by
-    hand.
-  - Between clients, contributed to Kubernetes External Secrets Operator, mostly by pairing with
-    less experienced engineers and bringing them on.
+  I wanted to broaden my skills beyond frontend, so I joined a small, elite consultancy that helps
+  companies move their infrastructure and processes over to continuous deployment and the cloud. We
+  made hugely complex enterprise projects more manageable, declarative and reproducible, eschewing
+  strict GitOps where it got in the way of resilience to drift.
+
+  Day to day that meant writing Kubernetes controllers in Go, Python tooling to audit code and
+  deployments across estates too large to go through by hand, and a lot of CI in Concourse, GitHub
+  Actions and GitLab, which at that scale is a complex system of its own.
+
+  I also implemented Cloud Security Posture Management for several clients. Credit Suisse needed a
+  check that Azure Policy couldn't do yet, so I visited the Microsoft office in Paddington and
+  (successfully) convinced them to add it. Between clients I contributed to Kubernetes External
+  Secrets Operator, mostly by pairing with less experienced engineers and helping them find their
+  feet.
 ]
 
 #job(
@@ -260,11 +270,17 @@ I'm the person people come to when something needs doing properly and with love.
     "BitBucket Pipelines",
   ),
 )[
-  - Built an Android app for bike delivery drivers and the AWS backend behind it, alone and from
-    nothing: jobs, notes and photos, video training with quizzes, and taking the customer's
-    payment. React Native on Expo, with CDK, Lambda, DynamoDB, API Gateway and CloudFront
-    integrated into the client's existing AWS services.
-  - Audited the client's existing infrastructure and fixed a number of security holes in it.
+  An old manager reached out to me because his company needed an internal Android app built quickly
+  and for a reasonable cost, and I was the only person he trusted to get it done (and done well). It
+  let bike delivery drivers see their jobs, upload notes and photos, do their training with videos
+  and quizzes, and, in the last stage of the project, pay the customer.
+
+  I enjoyed this one because it was well defined, and I was building the entire app and
+  infrastructure. His existing systems were on AWS, so I opted for CDK, Lambda, DynamoDB, API
+  Gateway and CloudFront for the backend, integrated with the services he already had, and React
+  Native on Expo for the app. It was nice having free rein on a greenfield project again, and
+  getting to make something fast, efficient and reasonably low-cost. I also audited their existing
+  infrastructure, and fixed a bunch of security holes for them.
 ]
 
 #job(
@@ -286,13 +302,15 @@ I'm the person people come to when something needs doing properly and with love.
     "Vite",
   ),
 )[
-  - Came up with the architecture for the core product, a React Native companion to a TV app that
-    ran in a browser and couldn't host a server: the phone runs a WebSocket server and talks to the
-    TV directly over the LAN, with low latency.
-  - Wrote that transport as native modules in Java and Swift, thread-safe on iOS through Grand
-    Central Dispatch.
-  - Built internal curation tools on MobX-State-Tree and Vite, and a statically generated
-    e-commerce and account site in Astro when Astro was new.
+  The core product was a React Native companion app for ROXi on your TV. The TV side had to run
+  inside a browser, so it couldn't host a server, and I came up with the idea of running a WebSocket
+  server on the phone instead, which let the two talk directly over the LAN with low latency. I
+  implemented it with native modules in Java and Swift, and had to do some work to make the iOS side
+  thread safe (using Grand Central Dispatch).
+
+  I also built several other projects from scratch, the main ones being some internal curation tools
+  using MobX-State-Tree and Vite, and a statically generated e-commerce and account site in Astro,
+  which was very new at the time.
 ]
 
 #job(
@@ -303,8 +321,12 @@ I'm the person people come to when something needs doing properly and with love.
   note: [Concurrent with ROXi, EngineerBetter and Superbike Factory],
   skills: ("React Native", "TypeScript", "Firebase", "MobX-State-Tree", "Node.js", "WebSockets"),
 )[
-  - Built the app for a new venture and revived an earlier one in React Native, MobX-State-Tree and
-    Firebase, moving the codebase from class components to hooks.
+  I was recruited by an old business partner to build the app for a very new startup (and a reboot
+  of an earlier project I'd worked on), using React Native, MobX-State-Tree and Firebase. I was
+  sceptical of MobX at first, as I preferred the more explicit, functional immutability of Redux,
+  but I approached it with an open mind, and once I'd figured out observables and refactored the
+  codebase away from class components and into hooks, I realised the simplicity and elegance of it
+  were worth it.
 ]
 
 #job(
@@ -314,85 +336,97 @@ I'm the person people come to when something needs doing properly and with love.
   to: 2020,
   skills: ("Swift", "Kotlin", "React Native", "TypeScript", "Redux", "Java", "Kafka", "detox"),
 )[
-  - Led development of the credit card section of Zopa's app in React Native and Redux.
-  - Wrote native modules in Swift and Kotlin against Stripe's card issuing API while it was brand
-    new and its documentation incomplete, translating Objective-C into Swift without knowing either
-    language beforehand.
-  - Learned the credit products well enough to work directly with analysts and backend engineers,
-    and contributed backend fixes.
+  This was me jumping into the world of fintech, leading development of the credit card part of
+  Zopa's app in React Native and Redux. I wrote native modules in Swift and Kotlin for Stripe's card
+  issuing API, which was so new that the documentation wasn't complete yet, so I had to translate
+  Objective-C into Swift despite knowing neither language (and it worked).
+
+  I learned a huge amount about React Native, and was lucky enough that the developers there were
+  into keeping the codebase modern, well reviewed and well tested. I also had a strong connection to
+  the analysts and backend developers, contributing the odd backend fix, and learned the financial
+  products in depth in order to be more effective as an engineer.
 ]
 
 = Open Source
 
-Handwritten the old way, or architected by hand and written with AI: everything I make is there for
-anyone with the curiosity to look.
+The newer projects here are AI-assisted, which lets me be more of an architect, technical lead and
+product owner than the person typing out the code. The older ones are from before that was possible.
+It's all open source, so have a look around.
 
 == Created
 
 - #project(name: "nano-web", url: "https://github.com/radiosilence/nano-web", lang: "Rust", stars: 240)[
-    static file server that compresses every possible response ahead of time, so serving one is
-    handing the kernel a buffer. It serves this site.]
+    a static file server, which I wrote in Go and later rebuilt in Rust. It works out and compresses
+    every possible response ahead of time, so that serving one is just feeding the kernel a buffer.
+    It's what serves this site.]
 - #project(name: "jaritanet", url: "https://github.com/radiosilence/jaritanet", lang: "TypeScript")[
-    production-grade declarative infrastructure for my own services as one Pulumi stack, which
-    builds a k3s cluster on a VPS and deploys into it in the same run, with no secret leaving the
-    stack. Previewed on pull request, applied on merge, and it opens its own version bumps.]
+    production-grade declarative infrastructure for my homelab, as a single Pulumi stack. It creates a
+    VPS, installs k3s on it, and deploys everything into the cluster it just built, with changes
+    previewed on the pull request and applied on merge. I went with Pulumi as I'm not a big Helm fan,
+    and type safety is much nicer.]
 - #project(
     name: "kōan",
     url: "https://koan.rocks",
     lang: "Rust/Swift/Kotlin",
     source: "https://github.com/radiosilence/koan",
-  )[music player and server. One Rust core linked into native SwiftUI and Android apps, a terminal
-    UI and a server; per-output room correction, DLNA, playback handed between devices, and full
-    OpenSubsonic compatibility.]
+  )[a music player and server for your own collection, that you don't have to be technical to use. You
+    share your library from your computer, scan a QR code, and it's on your phone. It has EQ and room
+    correction for each output, DLNA, and playback you can move between devices, all on one Rust core,
+    and it stays compatible with OpenSubsonic so that everyone plays nicely together.]
 - #project(
     name: "dïther",
     url: "https://radiosilence.dev/work/dither",
     lang: "Rust",
     source: "https://github.com/radiosilence/dither",
-  )[image and video hosting service and app designed for minimalism, viewing experience and image quality.
-    What it serves is rebuilt from an allowlist, so links never give away location or camera data;
-    sandboxed workers convert video, and the pages are server-rendered HTML.]
+  )[an image and video hosting service and app designed for minimalism, viewing experience and image
+    quality, with no ads and no cruft. Everything you share is stripped of its metadata, so a link
+    never gives away where you were or what camera you used.]
 - #project(
     name: "GrogLog",
     url: "https://groglog.io",
     lang: "Rust/Swift/Kotlin",
     source: "https://github.com/radiosilence/groglog",
-  )[a free drink tracker for people cutting down, with no account, adverts or server. Reduction
-    plans within UK clinical guidance and Apple Health data against the night before, on a Rust core
-    shared by the iOS and Android apps.]
+  )[a free drink tracker for people who want to cut down. I hate the concept of people profiting off
+    others' struggles, so I set out to build something easily better than the paid alternatives, with
+    no account, adverts or server. It plans a gradual reduction within UK clinical guidance, and shows
+    your sleep and heart rate against the night before.]
 - *MCP servers in Rust*: #link("https://github.com/radiosilence/fastmail-cli")[fastmail-cli]
-  #small(stars-of(75)), which predates Fastmail's official MCP and does more,
+  #small(stars-of(85)) (which predates Fastmail's official one, and goes a lot further with mail),
   #link("https://github.com/radiosilence/tfl-mcp")[tfl-mcp],
   #link("https://github.com/radiosilence/caldav-cli")[caldav-cli] and
-  #link("https://github.com/radiosilence/mainlynorfolk-mcp")[mainlynorfolk-mcp], sharing a GraphQL
-  transport I designed: one typed graph instead of a sprawl of flat tools, so a model asks for
-  exactly the fields it needs, spends far fewer tokens, and can read why a query failed.
-  #link("https://github.com/radiosilence/mcp-gateway")[mcp-gateway] runs the OAuth flow and injects
-  per-user secrets so they work as Claude connectors.
+  #link("https://github.com/radiosilence/mainlynorfolk-mcp")[mainlynorfolk-mcp]. Every tool an MCP
+  server exposes costs context whether it's used or not, so these all share a design of mine with just
+  two, one to read a GraphQL schema and one to query it. A model can ask for exactly the fields it
+  needs, which uses far fewer tokens, and can read why a query failed.
+  #link("https://github.com/radiosilence/mcp-gateway")[mcp-gateway] handles the OAuth flow and each
+  user's secrets, so that they work as connectors in Claude.
 - #project(name: "watchwoman", url: "https://github.com/radiosilence/watchwoman", lang: "Rust")[
     a drop-in watchman replacement that doesn't eat your RAM.]
-- #project(name: "blit.cc", url: "https://github.com/radiosilence/blit", lang: "Rust")[this site.
-    A static site generator with a content-hashed asset pipeline and a gettext implementation for
-    Askama, 36 locales with plural rules checked against CLDR at build time. The browser gets HTML,
-    CSS and a font, and the PDF is typeset at build time.]
+- #project(name: "blit.cc", url: "https://github.com/radiosilence/blit", lang: "Rust")[this site, in 36
+    locales. It's a Rust server that gets crawled into static files, so all the browser gets is HTML,
+    CSS and a font, and the CV's page and its PDF are typeset from the same file. The tooling I wrote for
+    it has since become its own projects, #link("https://github.com/radiosilence/sando")[sandō] and
+    #link("https://github.com/radiosilence/askama-gettext")[askama-gettext].]
 - *Earlier*: #link("https://github.com/radiosilence/xr")[xr] #small(stars-of(440)), a tiny XMLHttpRequest
   wrapper from before `fetch`, and #link("https://github.com/radiosilence/Ham")[Ham] #small(stars-of(380)), a
   PHP microframework from when that was a reasonable thing to write.
 
 == Contributed <contributed>
 
-- *#link("https://github.com/pypa/pip")[pip]*:
-  #link("https://github.com/pypa/pip/pull/789")[\#789], SSL certificate verification, carried into
+- *#link("https://github.com/pypa/pip")[pip]*: my original pull request for SSL certificate
+  verification, #link("https://github.com/pypa/pip/pull/789")[\#789], was carried into
   #link("https://github.com/pypa/pip/pull/791")[\#791] and shipped in pip 1.3 as the fix for
   CVE-2013-1629.
-- *Elsewhere*: #link("https://github.com/TanStack/router")[TanStack Router] (static prerendering),
-  #link("https://github.com/encode/django-rest-framework")[Django REST Framework] (timedelta in the
-  JSON encoder), #link("https://github.com/hansihe/icu_ex")[icu_ex] (compact and percent number
-  formatting for Elixir), #link("https://github.com/cloudfoundry/go-buildpack")[go-buildpack] (Go
-  version from `go.mod`), #link("https://github.com/nanovms/ops")[ops] (unikernel packaging),
+- *Elsewhere*: a static prerendering fix in #link("https://github.com/TanStack/router")[TanStack Router],
+  timedelta support in the JSON encoder of
+  #link("https://github.com/encode/django-rest-framework")[Django REST Framework], compact and percent
+  number formatting for Elixir in #link("https://github.com/hansihe/icu_ex")[icu_ex], taking the Go
+  version from `go.mod` in Cloud Foundry's
+  #link("https://github.com/cloudfoundry/go-buildpack")[go-buildpack], and unikernel packaging fixes in
+  #link("https://github.com/nanovms/ops")[ops], plus bits and pieces in
   #link("https://github.com/tummychow/git-absorb")[git-absorb],
   #link("https://github.com/react-native-webview/react-native-webview")[react-native-webview],
-  #link("https://github.com/jazzband/sorl-thumbnail")[sorl-thumbnail],
+  #link("https://github.com/jazzband/sorl-thumbnail")[sorl-thumbnail] and
   #link("https://github.com/bowser-js/bowser")[bowser].
 
 = Skills
@@ -409,9 +443,11 @@ their way into an antipattern.
 = Education
 
 #job(role: [Computer Science & Cybernetics], org: [University of Reading])[
-  - Completed two years and won a competition for my embedded systems work in the second, then left
-    to start working. I learn best by building, and freelancing gave me more hands-on experience
-    than lectures did.
+  I did two years, and won a competition for my embedded systems work in the second, then left to
+  start working. I loved practicals over theory, and writing code over sitting in lectures and
+  exams. University was an excellent experience in many other ways, and gave me access to some
+  brilliant minds, but as soon as I moved to Brighton and started freelancing, I started really
+  having fun.
 ]
 
 = Who is James?
@@ -449,12 +485,11 @@ I follow current affairs closely, especially where the technology is.
     "Swagger",
   ),
 )[
-  - Part of the team that owned the frontend, mainly the allocation UI that controllers used to
-    assign deliveries and bookings to couriers.
-  - Helped refactor the whole codebase onto React 16, Redux and redux-observable for side effects.
-  - Started taking on backend projects there, and took ownership of authentication (Auth0),
-    authorisation (Lambda and JWT), user management, and automated API aggregation across Swagger,
-    API Gateway and Apigee.
+  The team I was in looked after the frontend, mainly the allocation UI that controllers used to
+  assign deliveries and bookings to couriers, and I was part responsible for refactoring the entire
+  codebase onto React 16 and Redux, with redux-observable for side effects. I also started taking on
+  backend projects, and took ownership of authentication (Auth0), authorisation (Lambda and JWT),
+  user management, and automated API aggregation using Swagger, API Gateway and Apigee.
 ]
 
 #job(
@@ -478,13 +513,13 @@ I follow current affairs closely, especially where the technology is.
     "Qt",
   ),
 )[
-  - Lead engineer in the innovation and frontend teams at a London marketing technology company,
-    building and rebuilding a large share of the frontend code and internal services.
-  - Architected and built three of their core products, shipped and forthcoming, in React, Redux
-    and Node.js, and mentored the other engineers on them.
-  - Set patterns and practices that the wider technical team adopted.
-  - Took on database architecture, system design, and UX and product design wherever a problem
-    needed it, learning whatever else it took.
+  As a lead engineer in the innovation and frontend teams at this London marketing technology
+  company, I built and rebuilt a vast amount of their frontend code and internal services. I
+  architected and built three of their main products in React, Redux and Node.js, mentored the other
+  engineers, and set patterns and practices that the wider technical team took on.
+
+  If a problem needed database architecture, system design, or input on UX and product design, I'd
+  get stuck in, and learn whatever else was necessary to solve it.
 ]
 
 #job(
@@ -494,8 +529,7 @@ I follow current affairs closely, especially where the technology is.
   to: 2015,
   skills: ("React", "flux", "WebSockets", "CSS", "HTML"),
 )[
-  - Prototyped and built a startup's frontend in React, early enough that most of the patterns
-    didn't exist yet.
+  Prototyping and building the frontend for a startup in React, back when React was in its infancy.
 ]
 
 #job(
@@ -516,8 +550,8 @@ I follow current affairs closely, especially where the technology is.
     "nginx",
   ),
 )[
-  - Technical director of a small Brighton agency. Mostly Django, AngularJS, jQuery and PHP, taking
-    projects from ideas in clients' heads to fully developed products.
+  A small Brighton agency, where I took projects from ideas in clients' heads to fully developed
+  products, mainly using Django, AngularJS, jQuery and PHP.
 ]
 
 #job(
@@ -527,8 +561,8 @@ I follow current affairs closely, especially where the technology is.
   to: 2013,
   skills: ("PHP", "Django", "Flask", "AngularJS", "jQuery", "Node.js", "Linux", "nginx", "Apache"),
 )[
-  - Moved to Brighton and dropped myself in the deep end, learning to network, manage projects, and
-    lean on technical skills that were improving as fast as the work demanded.
+  When I moved to Brighton I dropped myself in the deep end, and had to learn to network, manage
+  projects, and improve my technical skills fast enough to meet demand.
 ]
 
 #job(
@@ -538,8 +572,8 @@ I follow current affairs closely, especially where the technology is.
   to: 2010,
   skills: ("PHP", "Linux", "Active Directory", "Git"),
 )[
-  - PHP and systems administration. Integrated the Linux servers with Active Directory and set up
-    version control with Git.
+  PHP and systems administration. I integrated the Linux servers with Active Directory, and set up
+  version control using Git.
 ]
 
 #job(
@@ -549,5 +583,6 @@ I follow current affairs closely, especially where the technology is.
   to: 2009,
   skills: ("PHP", "MySQL", "Gentoo", "Linux", "Apache", "Asterisk"),
 )[
-  - Web development and systems administration, including working out the Asterisk phone systems.
+  Web development and systems administration, including getting my head around the Asterisk phone
+  systems.
 ]
