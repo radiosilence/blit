@@ -1,0 +1,1 @@
+- **The CV's bullet points are in the author's own words.** Successive automated passes had condensed them into fragments. They now follow the wording of the hand-written CVs from 2020 to 2024, which also corrects the Superbike Factory entry: the drivers paid the customer, and did not take a payment.
