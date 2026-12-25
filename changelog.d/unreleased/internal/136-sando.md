@@ -1,0 +1,1 @@
+- **The site is on askamastar 0.9 and sandō 0.12.0.** The files it is built into are the same.
