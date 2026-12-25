@@ -9,7 +9,7 @@ use anyhow::{Context as _, Result};
 use tokio::sync::Notify;
 use tracing_subscriber::EnvFilter;
 
-use blit::app::App;
+use blit::site::Site;
 
 /// How long a stopping pod keeps serving while the ingress drops its endpoint.
 const DRAIN: Duration = Duration::from_secs(5);
@@ -26,8 +26,7 @@ async fn main() -> Result<()> {
         )
         .init();
 
-    let app = Arc::new(App::open()?);
-    let router = blit::server::router(app);
+    let router = blit::server::router(Site::open()?);
 
     let listener = sando::listener().await?;
     tracing::info!(addr = %listener.local_addr()?, "listening");

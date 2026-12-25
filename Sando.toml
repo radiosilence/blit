@@ -8,6 +8,11 @@ package = "blit"
 bin = "blit"
 ready = "/healthz"
 
+# `sdo` writes routes.rs from the files in it, each named for the address of what
+# answers there.
+[routes]
+dir = "crates/blit/src/routes"
+
 [assets]
 dir = "crates/blit/assets"
 # Their URLs are a convention rather than ours: a browser asks for /favicon.ico

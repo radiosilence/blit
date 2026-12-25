@@ -68,16 +68,18 @@ dependencies = [
 
 [[package]]
 name = "askama_datastar"
-version = "0.3.3"
+version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fdf2f055c21d55678c2e9c14471c7a52f27f51ab7e1aba8a1eb52b6afb818253"
+checksum = "8ee440fbd576031c6347de1262ce6204e9c2bcc0f5af172f28b1be3dcf2f0f82"
 dependencies = [
  "askama",
  "axum",
  "datastar",
  "form_urlencoded",
  "futures-util",
+ "gloo-timers",
  "pin-project-lite",
+ "send_wrapper",
  "serde",
  "serde_html_form",
  "serde_json",
@@ -85,6 +87,7 @@ dependencies = [
  "tokio",
  "tower-layer",
  "tower-service",
+ "web-time",
 ]
 
 [[package]]
@@ -140,6 +143,45 @@ dependencies = [
  "serde_derive",
  "unicode-ident",
  "winnow 1.0.5",
+]
+
+[[package]]
+name = "askamastar"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "38fa58a15f9100ca1c986f1e0ab5b78ed89783d3002e4e3515cef7796986efac"
+dependencies = [
+ "askama",
+ "askama_datastar",
+ "askamastar-macros",
+ "axum",
+ "foldhash",
+ "form_urlencoded",
+ "futures-util",
+ "getrandom",
+ "gloo-timers",
+ "http-body",
+ "memchr",
+ "percent-encoding",
+ "send_wrapper",
+ "serde",
+ "serde_html_form",
+ "serde_json",
+ "smallvec",
+ "tokio",
+ "tracing",
+ "web-time",
+]
+
+[[package]]
+name = "askamastar-macros"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "60f65d505a050bf546afa6340da260b0d4c01339cb60964ad376bef6428900fc"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -285,6 +327,7 @@ dependencies = [
  "anyhow",
  "askama",
  "askama_gettext",
+ "askamastar",
  "axum",
  "koan-kit-web",
  "sando",
@@ -817,6 +860,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "futures-channel"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4"
+dependencies = [
+ "futures-core",
+]
+
+[[package]]
 name = "futures-core"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -853,8 +905,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5f75376cdd048a779756122d303fbc591883b726d51683b0d6f681990d188f3f"
 dependencies = [
  "cfg-if",
+ "js-sys",
  "libc",
  "r-efi",
+ "wasm-bindgen",
 ]
 
 [[package]]
@@ -895,6 +949,18 @@ name = "glob"
 version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
+
+[[package]]
+name = "gloo-timers"
+version = "0.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a4460540da666acdb5722b2a62ac47d18f627fcfc0c728d04dc7226b3f6d40a7"
+dependencies = [
+ "futures-channel",
+ "futures-core",
+ "js-sys",
+ "wasm-bindgen",
+]
 
 [[package]]
 name = "guillotiere"
@@ -2349,9 +2415,9 @@ dependencies = [
 
 [[package]]
 name = "sando"
-version = "0.6.1"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "13910d97a78ea0f58d944430cd6084f28014d17fcb7e8884f07413d1b288aede"
+checksum = "f52fae326f87f222d7c24e9a1fd70685245870a9ba7dd72b9ade8e18db152ce9"
 dependencies = [
  "bytes",
  "http",
@@ -2382,6 +2448,12 @@ name = "semver"
 version = "1.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
+
+[[package]]
+name = "send_wrapper"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cd0b0ec5f1c1ca621c432a25813d8d60c88abe6d3e08a3eb9cf37d97a0fe3d73"
 
 [[package]]
 name = "serde"
@@ -2421,7 +2493,9 @@ checksum = "5cb47bbdfe5aaf62921705c1be39c4bde7da0ac74cb3d64f3038869c7097ae2f"
 dependencies = [
  "form_urlencoded",
  "indexmap",
+ "itoa",
  "serde_core",
+ "zmij",
 ]
 
 [[package]]
@@ -3788,6 +3862,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c9d90bb93e764f6beabf1d02028c70a2156a6583e63ac4218dd07ef733368b0"
 dependencies = [
  "bitflags",
+]
+
+[[package]]
+name = "web-time"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb"
+dependencies = [
+ "js-sys",
+ "wasm-bindgen",
 ]
 
 [[package]]

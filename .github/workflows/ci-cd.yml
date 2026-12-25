@@ -151,6 +151,8 @@ jobs:
           cache-on-failure: true
       # `:::` separates tasks; without it the later names are arguments to the first.
       - run: "mise run -j 1 lint ::: fmt:check ::: test ::: i18n-check"
+      # The router is what the files of the pages say.
+      - run: sdo check
       # Advisory until the templates are formatted; it becomes blocking then.
       - run: askama-analyzer fmt --check crates/blit/templates
         continue-on-error: true

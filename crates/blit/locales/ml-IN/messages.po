@@ -6,41 +6,41 @@ msgstr ""
 "Language: ml-IN\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: templates/layout.html:13
+#: templates/__root/layout.html:13
 msgid "change language"
 msgstr "ഭാഷ മാറ്റുക"
 
-#: templates/pages/cv.html:5 templates/pages/index.html:10
+#: templates/cv/page.html:5 templates/index/page.html:10
 msgid "github"
 msgstr "github"
 
-#: templates/pages/index.html:5
+#: templates/index/page.html:5
 msgid "james cleveland"
 msgstr "ജെയിംസ് ക്ലീവ്‌ലാൻഡ്"
 
-#: templates/layout.html:6
+#: templates/__root/layout.html:6
 msgid "james cleveland : senior full stack engineer"
 msgstr "ജെയിംസ് ക്ലീവ്‌ലാൻഡ് : സീനിയർ ഫുൾ സ്റ്റാക്ക് എഞ്ചിനീയർ"
 
-#: templates/layout.html:14
+#: templates/__root/layout.html:14
 msgctxt "Locale dialog: the button that dismisses it"
 msgid "close"
 msgstr "അടയ്ക്കുക"
 
-#: templates/pages/index.html:6
+#: templates/index/page.html:6
 msgid "senior full stack engineer"
 msgstr "സീനിയർ ഫുൾ സ്റ്റാക്ക് എഞ്ചിനീയർ"
 
-#: templates/pages/index.html:8
+#: templates/index/page.html:8
 #, fuzzy
 msgid "cv-2026.08"
 msgstr "cv-2025.01"
 
-#: templates/pages/cv.html:9
+#: templates/cv/page.html:9
 msgid "download as pdf"
 msgstr "PDF ആയി ഡൗൺലോഡ് ചെയ്യുക"
 
-#: templates/pages/cv.html:4 templates/pages/index.html:9
+#: templates/cv/page.html:4 templates/index/page.html:9
 msgid "portfolio"
 msgstr ""
 

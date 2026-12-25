@@ -1,11 +1,11 @@
-{% extends "layout.html" %}
-{% block home %}<a href="{{ urls.home }}" class="size-10 flex-none">{% include "logo.svg" %}</a>{% endblock %}
+{% extends "__root/layout.html" %}
+{% block home %}<a href="{{ urls.home }}" class="size-10 flex-none">{% include "__root/logo.svg" %}</a>{% endblock %}
 {% block links %}
   {{ kit::Button::quiet(__("portfolio").to_string()).href("https://radiosilence.dev") }}
   {{ kit::Button::quiet(__("github").to_string()).href("https://github.com/radiosilence") }}
   {{
       kit::Button::quiet("pdf")
-          .href(crate::routes::CV_PDF)
+          .href(Pdf::PATH)
           .attr("aria-label", __("download as pdf").to_string())
   }}
 {% endblock %}

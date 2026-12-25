@@ -1,7 +1,7 @@
-{% extends "layout.html" %}
+{% extends "__root/layout.html" %}
 {% block content %}
   <section class="flex flex-col items-center py-6 text-center sm:py-12">
-    <div class="text-brand mb-12 size-64">{% include "logo.svg" %}</div>
+    <div class="text-brand mb-12 size-64">{% include "__root/logo.svg" %}</div>
     <h1 class="text-display font-thin">{{ __("james cleveland") }}</h1>
     <p class="m-0 text-muted">{{ __("senior full stack engineer") }}</p>
     <nav class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2">

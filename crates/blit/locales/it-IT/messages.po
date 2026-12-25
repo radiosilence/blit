@@ -6,41 +6,41 @@ msgstr ""
 "Language: it-IT\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: templates/layout.html:13
+#: templates/__root/layout.html:13
 msgid "change language"
 msgstr "cambia lingua"
 
-#: templates/pages/cv.html:5 templates/pages/index.html:10
+#: templates/cv/page.html:5 templates/index/page.html:10
 msgid "github"
 msgstr "github"
 
-#: templates/pages/index.html:5
+#: templates/index/page.html:5
 msgid "james cleveland"
 msgstr "james cleveland"
 
-#: templates/layout.html:6
+#: templates/__root/layout.html:6
 msgid "james cleveland : senior full stack engineer"
 msgstr "james cleveland : sviluppatore full stack senior"
 
-#: templates/layout.html:14
+#: templates/__root/layout.html:14
 msgctxt "Locale dialog: the button that dismisses it"
 msgid "close"
 msgstr "chiudi"
 
-#: templates/pages/index.html:6
+#: templates/index/page.html:6
 msgid "senior full stack engineer"
 msgstr "sviluppatore full stack senior"
 
-#: templates/pages/index.html:8
+#: templates/index/page.html:8
 #, fuzzy
 msgid "cv-2026.08"
 msgstr "curriculum-2025.01"
 
-#: templates/pages/cv.html:9
+#: templates/cv/page.html:9
 msgid "download as pdf"
 msgstr "scarica in pdf"
 
-#: templates/pages/cv.html:4 templates/pages/index.html:9
+#: templates/cv/page.html:4 templates/index/page.html:9
 msgid "portfolio"
 msgstr "portfolio"
 
