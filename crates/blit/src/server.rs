@@ -1,18 +1,17 @@
-//! The HTTP face of the [`App`]: every locale × route at the address the static
-//! site has always used, the CV's PDF, the assets at their hashed names, and
-//! `/healthz`.
+//! The HTTP face of the site: the pages in each locale, the CV's PDF, the assets
+//! at their hashed names, and `/healthz`.
 //!
 //! `sdo build` crawls this same server into `dist/`, so a page has one way to be
 //! rendered: on request.
 
-use std::sync::Arc;
 use std::time::Duration;
 
+use askamastar::RouterExt as _;
 use axum::Router;
 use axum::error_handling::HandleErrorLayer;
-use axum::extract::State;
+use axum::extract::Request;
 use axum::http::{HeaderName, HeaderValue, StatusCode, header};
-use axum::response::{IntoResponse, Response};
+use axum::middleware::map_request;
 use axum::routing::get;
 use tower::limit::GlobalConcurrencyLimitLayer;
 use tower::{BoxError, ServiceBuilder};
@@ -21,9 +20,9 @@ use tower_http::limit::RequestBodyLimitLayer;
 use tower_http::set_header::SetResponseHeaderLayer;
 use tower_http::timeout::TimeoutLayer;
 
-use crate::app::App;
-use crate::config::{LOCALES, Locale};
-use crate::routes::{CV_PDF, ROUTES, Route, url};
+use crate::config::LOCALES;
+use crate::routes;
+use crate::site::Site;
 
 /// Every request is a GET of a page or a file, so nothing needs a body.
 const BODY_LIMIT: usize = 2 * 1024 * 1024;
@@ -37,40 +36,42 @@ const CSP: &str = "default-src 'self'; script-src 'self'; style-src 'self'; img-
     font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; \
     base-uri 'none'; object-src 'none'";
 
-/// What a page may be cached for. A page's address never carries a hash, so
-/// it is cached for the same hour as any other unhashed name.
-const HOUR: &str = sando::HOUR;
-
-pub fn router(app: Arc<App>) -> Router {
+/// The same pages at the path of each locale.
+pub fn router(sites: Vec<Site>) -> Router {
+    let assets = sites.first().map(|site| site.assets().service());
     let mut router = Router::new().route("/healthz", get(|| async { "ok" }));
-
-    for locale in LOCALES {
-        for route in ROUTES {
-            let path = url(locale.code, route.slug);
-            let handler = get(move |State(app): State<Arc<App>>| page(app, locale, route));
-            // nano-web answers `/cv/` as `/cv`, so this does too.
-            if path != "/" {
-                router = router.route(&format!("{path}/"), handler.clone());
-            }
-            router = router.route(&path, handler);
-        }
+    for site in sites {
+        let prefix = site.locale.prefix;
+        router = router.merge(routes::router().with_state(site).under(prefix));
     }
+    if let Some(assets) = assets {
+        router = router.fallback_service(assets);
+    }
+    // Around the router, since a layer of its own runs once a route is found.
+    let router = Router::new().fallback_service(router);
+    perimeter(router.layer(map_request(with_or_without_a_slash)))
+}
 
-    // An unhashed name, so served for an hour rather than a year.
-    let assets = app.assets.service();
-    let router = router
-        .route(CV_PDF, get(cv_pdf))
-        .fallback_service(assets)
-        .with_state(app);
-    perimeter(router)
+/// nano-web answers `/cv/` as `/cv` and `/fr-FR` as `/fr-FR/`, so this does too.
+async fn with_or_without_a_slash(mut request: Request) -> Request {
+    let path = request.uri().path().trim_end_matches('/');
+    let is_home = LOCALES.iter().any(|locale| locale.prefix == path);
+    let path = if is_home {
+        format!("{path}/")
+    } else {
+        path.to_owned()
+    };
+    if let Ok(uri) = path.parse() {
+        *request.uri_mut() = uri;
+    }
+    request
 }
 
 /// §7's perimeter, innermost first, and §8's headers.
 ///
 /// `Router::layer` wraps each route separately, so the in-flight limit is a
 /// [`GlobalConcurrencyLimitLayer`], whose one semaphore every route shares; a
-/// plain `concurrency_limit` would give each of the ~145 routes 64 slots of its
-/// own.
+/// plain `concurrency_limit` would give each route 64 slots of its own.
 fn perimeter(router: Router) -> Router {
     router
         .layer(CatchPanicLayer::new())
@@ -97,34 +98,6 @@ fn header_layer(name: HeaderName, value: &'static str) -> SetResponseHeaderLayer
     SetResponseHeaderLayer::overriding(name, HeaderValue::from_static(value))
 }
 
-async fn page(app: Arc<App>, locale: &'static Locale, route: &'static Route) -> Response {
-    match app.render(locale, route) {
-        Ok(html) => (
-            [
-                (header::CONTENT_TYPE, "text/html; charset=utf-8"),
-                (header::CACHE_CONTROL, HOUR),
-            ],
-            html,
-        )
-            .into_response(),
-        Err(e) => {
-            tracing::error!(locale = locale.code, slug = route.slug, "rendering: {e:#}");
-            (StatusCode::INTERNAL_SERVER_ERROR, "internal error").into_response()
-        }
-    }
-}
-
-async fn cv_pdf(State(app): State<Arc<App>>) -> Response {
-    (
-        [
-            (header::CONTENT_TYPE, "application/pdf"),
-            (header::CACHE_CONTROL, HOUR),
-        ],
-        app.cv_pdf.clone(),
-    )
-        .into_response()
-}
-
 #[cfg(test)]
 mod tests {
     use std::path::Path;
@@ -136,12 +109,12 @@ mod tests {
     use tower::ServiceExt as _;
 
     use super::{IN_FLIGHT, perimeter, router};
-    use crate::app::App;
+    use crate::site::Site;
 
     /// The site with its assets published as `sdo` publishes them, and a
     /// stylesheet standing in for Tailwind's. The directory is served from
     /// for as long as the caller holds it.
-    fn app() -> (Arc<App>, tempfile::TempDir) {
+    fn app() -> (Vec<Site>, tempfile::TempDir) {
         let root = Path::new(env!("CARGO_MANIFEST_DIR"));
         let staging = tempfile::tempdir().expect("a staging directory");
         for entry in std::fs::read_dir(root.join("assets")).expect("the assets") {
@@ -162,12 +135,12 @@ mod tests {
         sando::pipeline::publish(staging.path(), published.path(), options)
             .expect("the assets publish");
         let assets = sando::Assets::open(published.path()).expect("the manifest reads");
-        let app = Arc::new(App::load(root, assets).expect("the site loads"));
+        let app = Site::load(root, assets).expect("the site loads");
         (app, published)
     }
 
-    async fn get(app: &Arc<App>, path: &str) -> Response {
-        router(app.clone())
+    async fn get(app: &[Site], path: &str) -> Response {
+        router(app.to_vec())
             .oneshot(
                 Request::get(path)
                     .body(Body::empty())
@@ -207,7 +180,7 @@ mod tests {
     #[tokio::test]
     async fn assets_answer_only_at_their_published_name() {
         let (app, _published) = app();
-        let response = get(&app, &app.assets.href("logo.png")).await;
+        let response = get(&app, &app[0].assets().href("logo.png")).await;
         assert_eq!(response.status(), StatusCode::OK);
         assert_eq!(
             response.headers()[header::CACHE_CONTROL],
@@ -217,6 +190,9 @@ mod tests {
         let pdf = get(&app, "/cv.pdf").await;
         assert_eq!(pdf.status(), StatusCode::OK);
         assert_eq!(pdf.headers()[header::CACHE_CONTROL], "public, max-age=3600");
+        // There is one, for every locale.
+        let pdf = get(&app, "/fr-FR/cv.pdf").await;
+        assert_eq!(pdf.status(), StatusCode::NOT_FOUND);
     }
 
     #[tokio::test]

@@ -7,41 +7,41 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
-#: templates/layout.html:13
+#: templates/__root/layout.html:13
 msgid "change language"
 msgstr "تغيير اللغة"
 
-#: templates/pages/cv.html:5 templates/pages/index.html:10
+#: templates/cv/page.html:5 templates/index/page.html:10
 msgid "github"
 msgstr "github"
 
-#: templates/pages/index.html:5
+#: templates/index/page.html:5
 msgid "james cleveland"
 msgstr "جيمس كليفلاند"
 
-#: templates/layout.html:6
+#: templates/__root/layout.html:6
 msgid "james cleveland : senior full stack engineer"
 msgstr "جيمس كليفلاند : مهندس فول ستاك كبير"
 
-#: templates/layout.html:14
+#: templates/__root/layout.html:14
 msgctxt "Locale dialog: the button that dismisses it"
 msgid "close"
 msgstr "إغلاق"
 
-#: templates/pages/index.html:6
+#: templates/index/page.html:6
 msgid "senior full stack engineer"
 msgstr "مهندس فول ستاك كبير"
 
-#: templates/pages/index.html:8
+#: templates/index/page.html:8
 #, fuzzy
 msgid "cv-2026.08"
 msgstr "السيرة الذاتية-2025.01"
 
-#: templates/pages/cv.html:9
+#: templates/cv/page.html:9
 msgid "download as pdf"
 msgstr "تنزيل كملف PDF"
 
-#: templates/pages/cv.html:4 templates/pages/index.html:9
+#: templates/cv/page.html:4 templates/index/page.html:9
 msgid "portfolio"
 msgstr "معرض الأعمال"
 

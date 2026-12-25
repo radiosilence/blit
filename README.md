@@ -56,8 +56,11 @@ pinned tool rather than as a `package.json` and a `node_modules` tree.
 
 ## How it is put together
 
-The site is a server-rendered app: a table of routes, each answered by a page that
-renders a template, served by axum. The static site is a crawl of that server by
+The site is a server-rendered app: pages of
+[askamastar](https://github.com/radiosilence/askamastar), each in the file of
+`crates/blit/src/routes/` named for its address, from which
+[sando](https://github.com/radiosilence/sando) writes the router. The same pages are
+served under every locale's path. The static site is a crawl of that server by
 [sando](https://github.com/radiosilence/sando)'s `sdo build`: it runs the server,
 requests `/`, follows every internal link it finds in a page, the stylesheet or the
 manifest, and writes each response to `dist/` (a page as a directory index). What
@@ -92,17 +95,17 @@ Sando.toml            the origin, the locales and their overrides, the fuzzy pol
 crates/blit/
   build.rs            writes Sando.toml as constants (sando::build::configure)
   src/
-    app.rs            App: catalogues, the published assets and the CV, loaded once;
-                      render(locale, route)
-    routes.rs         the route table and the URL scheme
-    layout.rs         Page, what every page shares with layout.html
-    pages/            one module per page: its template struct and its render handler
-    server.rs         the router: every locale × route, the CV's PDF, the assets, the
-                      perimeter and headers
+    site.rs           Site: the catalogues, the published assets and the CV, loaded once,
+                      and the locale that a page is asked for in
+    routes/           what answers at each address, in the file named for it; __root.rs
+                      is what every page has around it
+    routes.rs         the router, which sdo writes from those files
+    server.rs         the pages under each locale's path, the assets, the perimeter and
+                      headers
     main.rs           the server
     bin/blit-i18n.rs  extraction into the catalogues
     config.rs (Sando.toml's constants)  cv.rs
-  templates/          layout.html, pages/, and cv.typ, the CV's Typst styling
+  templates/          a folder for each file of routes/, and cv.typ, the CV's Typst styling
   styles/app.css      Tailwind's input: the site's colours over the web kit's, and the CV
   styles/kit          a link to the web kit's source, made by `mise run kit` (ignored)
   assets/             icons, the logo, robots.txt and the manifest
@@ -111,10 +114,9 @@ crates/blit/
   fonts/              the fonts Typst typesets the CV with
 ```
 
-Each page's struct is a plain `#[derive(Template)]` holding a `Page` and
-dereferencing to it, so the layout's fields are declared once, askama's generated
-`self.locale` reaches them through `Deref`, and askama-analyzer, which finds
-templates by their derive, sees every page.
+Each page's view is a struct under `#[view]` holding a `Layout` and
+dereferencing to it, so the layout's fields are declared once and askama's generated
+`self.locale` reaches them through `Deref`.
 
 ## i18n
 
@@ -261,10 +263,11 @@ sits behind `target()`, so the paged preview needs no HTML feature enabled.
 ## Adding things
 
 A **string**: write it in a template as `__("the english text")`, then run
-`mise run i18n-sync`. A **page**: add `templates/pages/<name>.html` extending
-`layout.html`, a module in `src/pages/` holding its `#[derive(Template)]` struct
-(a `page: Page` field, `Deref` to it, and whatever else its template uses) with a
-`render` function, and a `Route` naming it in `src/routes.rs`. An **asset**: drop it
+`mise run i18n-sync`. A **page**: under `mise run dev`, add an
+empty `src/routes/<name>.rs`, which `sdo` fills in and routes. Give its view a
+`layout: Layout` with a `Deref` to it, as `cv.rs` has, and its template
+`{% extends "__root/layout.html" %}`, and add `/{locale}/<name>` to `Sando.toml`'s
+entries. An **asset**: drop it
 in `crates/blit/assets/` and reference it with `asset("name.ext")`.
 
 ## Deployment

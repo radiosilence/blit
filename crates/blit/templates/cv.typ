@@ -21,7 +21,7 @@
 // The page's logo, without the Askama comment above the drawing and in brand red,
 // since nothing here gives `currentColor` a value.
 #let logo = {
-  let source = read("logo.svg")
+  let source = read("__root/logo.svg")
   let drawing = source.slice(source.position("<svg"))
   bytes(drawing.replace("currentColor", brand.to-hex()))
 }

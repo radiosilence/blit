@@ -13,7 +13,7 @@ rust = { version = "latest", components = "rustfmt,clippy" }
 # The library in Cargo.toml and the tasks' tag below are at the same release; move all
 # three together. Not `latest`, which an older release already installed satisfies.
 # Our own tool, so mise's wait before installing a new release is off.
-"github:radiosilence/sando" = { version = "0.6.1", minimum_release_age = "0" }
+"github:radiosilence/sando" = { version = "0.8.0", minimum_release_age = "0" }
 # Used by the deploy recipe; pinned here so CI gets them from the same place as a laptop.
 gh = "latest"
 # Installs the hooks in hk.pkl (`mise run setup:hooks`).
@@ -36,6 +36,9 @@ IMAGE = "ghcr.io/radiosilence/blit"
 PLATFORMS = "linux/amd64,linux/arm64"
 
 [settings]
+# Asks GitHub itself for a release of our own tools: mise's index of versions can be hours behind, and CI would run
+# the release before the one that a change needs.
+use_versions_host = false
 # Including tasks from a git source is experimental in mise.
 experimental = true
 
@@ -45,6 +48,6 @@ experimental = true
 [task_config]
 includes = [
     "git::https://github.com/radiosilence/repo-tools.git//tasks?ref=main",
-    "git::https://github.com/radiosilence/sando.git//tasks?ref=v0.6.1",
+    "git::https://github.com/radiosilence/sando.git//tasks?ref=v0.8.0",
     "mise-tasks",
 ]

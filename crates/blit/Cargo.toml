@@ -6,6 +6,7 @@ edition = "2024"
 [dependencies]
 askama.workspace = true
 askama_gettext.workspace = true
+askamastar = "0.7.0"
 sando = { workspace = true, features = ["assets", "listener"] }
 anyhow = "1"
 # The components, and in its source the stylesheet they are drawn with.

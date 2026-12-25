@@ -1,0 +1,1 @@
+- **What answers at an address is in the file named for it.** The pages are askamastar's, in `src/routes/`, and `sdo` writes the router from them. What is published is the same.
