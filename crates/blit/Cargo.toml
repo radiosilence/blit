@@ -6,11 +6,11 @@ edition = "2024"
 [dependencies]
 askama.workspace = true
 askama_gettext.workspace = true
-askamastar = "0.10.0"
+askamastar = "0.11.0"
 sando = { workspace = true, features = ["assets", "listener"] }
 anyhow = "1"
 # The components, and in its source the stylesheet they are drawn with.
-koan-kit-web = "0.32"
+koan-kit-web = "0.33"
 axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] }
 tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
 tower = { version = "0.5.3", features = ["limit", "load-shed", "util"] }
