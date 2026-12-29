@@ -23,7 +23,7 @@ typst = "0.15"
 typst-layout = "0.15"
 typst-html = "0.15"
 typst-pdf = "0.15"
-walkdir = "2"
+walkdir = "3"
 
 [dev-dependencies]
 # The server's tests publish the assets as sdo does.
